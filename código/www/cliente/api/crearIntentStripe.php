@@ -3,7 +3,7 @@
 require '../vendor/autoload.php'; // Asegúrate de tener la librería de Stripe instalada
 
 // TU CLAVE SECRETA DE STRIPE (sk_test_...)
-$stripe = new \Stripe\StripeClient('sk_test_51Sbo1RLvDXzubxxiXz9E3C6CfNAMpFKzrwUHLJX2XcJRi6NfWVobRLn8Qv8aQQO4MX72Rv9sQuD3opc4eLsqr4Wu00OcR7TiIl');
+$stripe = new \Stripe\StripeClient('Clave');
 
 header('Content-Type: application/json');
 
