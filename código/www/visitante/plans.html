@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planes - Club Taekwon-Do Roquetas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <style>
+        /* CSS ESPECÍFICO PARA REPLICAR LA IMAGEN "BUENA" EXACTAMENTE */
+        
+        /* 
+           CAMBIO IMPORTANTE: Renombramos .container a .plans-container 
+           para no afectar al Header ni al Footer originales.
+        */
+        .plans-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); /* Mínimo 290px para que quepa el texto */
+            gap: 2rem;
+            margin-top: 2rem;
+            margin-bottom: 3rem;
+            justify-items: center;
+        }
+
+        /* 1. ESTRUCTURA DE LA TARJETA */
+        .plan-card {
+            background: #fff;
+            border: 1px solid #0084d6; /* Borde sutil azul */
+            border-radius: 16px; 
+            overflow: hidden; 
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 320px; /* Ancho óptimo para que el texto no se rompa */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* Sombra suave */
+            padding: 0 !important; 
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .plan-card * {
+            box-sizing: border-box;
+        }
+
+        /* 2. CABECERA AZUL */
+        .card-header {
+            background-color: #0084d6;
+            color: white;
+            padding: 15px 10px; /* Un poco más compacto */
+            text-align: center;
+            width: 100%;
+        }
+
+        .plan-title {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: white !important;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* 3. CUERPO DE LA TARJETA */
+        .card-body {
+            padding: 20px 15px 5px 15px; /* Reducido padding vertical */
+            flex-grow: 1; 
+            background-color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 800; /* Muy negrita como en la imagen */
+            color: #000 !important;
+            margin: 0 0 20px 0; /* Menos margen */
+            text-align: center;
+        }
+
+        /* 4. DIVISORES Y BADGES (PASTILLAS) */
+        .divider-wrapper {
+            position: relative;
+            width: 100%;
+            margin-bottom: 10px; /* Reducido */
+            margin-top: 8px; /* Reducido */
+        }
+
+        .divider-line {
+            width: 100%;
+            height: 1px;
+            background-color: #b3dbf7; /* Azul muy clarito */
+            position: absolute;
+            top: 50%;
+            left: 0;
+            z-index: 0;
+        }
+
+        .badge-pill {
+            position: relative;
+            z-index: 1;
+            background-color: #eff8ff; /* Fondo casi blanco/azulado */
+            color: #333 !important;
+            border: 1px solid #b3dbf7;
+            padding: 3px 15px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin: 0 auto;
+            display: table; /* Para centrar y ajustar al contenido */
+        }
+
+        .info-text {
+            font-size: 0.95rem;
+            font-weight: 600; 
+            color: #000 !important;
+            line-height: 1.4;
+            margin-bottom: 15px; /* Espacio antes de la siguiente línea REDUCIDO */
+            text-align: center;
+            width: 100%;
+        }
+
+        /* 5. FOOTER CON CURVA CONVEXA (HACIA ARRIBA) */
+        .card-footer {
+            background-color: #0084d6;
+            color: white;
+            padding: 0 0 20px 0; /* Menos padding abajo */
+            position: relative;
+            margin-top: 35px; /* Espacio para que suba la curva */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+        
+        /* La Magia de la Curva */
+        .card-footer::before {
+            content: '';
+            position: absolute;
+            top: -30px; /* Sube hacia la zona blanca */
+            left: 0;
+            width: 100%;
+            height: 31px;
+            background-color: #0084d6;
+            /* Esta forma crea el arco perfecto */
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            z-index: 0;
+        }
+
+        .footer-content {
+            position: relative;
+            z-index: 1; /* Encima de la curva */
+            text-align: center;
+            width: 100%;
+            margin-top: -15px; /* Subimos el contenido visualmente */
+        }
+
+        .price-text {
+            display: block;
+            font-size: 3rem; 
+            font-weight: 900;
+            margin-bottom: 5px; /* MUY CERCA DEL BOTÓN AHORA */
+            color: white !important;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            line-height: 1;
+        }
+
+        .select-button {
+            background-color: #ffc107; /* Amarillo */
+            color: #000 !important;
+            border: none;
+            padding: 10px 30px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 0 #e0a800; /* Sombra sólida del botón */
+            transition: transform 0.1s;
+        }
+
+        .select-button:hover {
+            background-color: #ffcd38;
+        }
+        
+        .select-button:active {
+            box-shadow: none;
+            transform: translateY(4px);
+        }
+
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="top-bar">
+            <div class="container top-bar-content">
+                <a href="index.html" class="logo-area">
+                    <img src="imagenes/logo.svg" alt="Logo" class="logo-img" />
+                    <h1 class="site-title">Club Taekwon-Do Roquetas</h1>
+                </a>
+                <div class="top-actions">
+                    <a href="https://wa.me/34600000000" target="_blank" class="icon-btn btn-whatsapp" title="WhatsApp"><i class='bx bxl-whatsapp'></i></a>
+                    <a href="https://instagram.com/tuclub" target="_blank" class="icon-btn btn-instagram" title="Instagram"><i class='bx bxl-instagram'></i></a>
+                    <a href="mailto:correo@correo.com" class="icon-btn btn-gmail" title="Enviar correo"><i class='bx bxl-gmail'></i></a>
+                    <a href="login.html" class="icon-btn btn-login" title="Iniciar sesión"><i class='bx bxs-user'></i></a>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <div class="container nav-container">
+                <div class="mobile-header"><span class="menu-label">Menú</span><button id="mobile-menu-btn" class="menu-toggle">☰</button></div>
+                <ul id="main-menu-list" class="menu-list">
+                    <li><a href="index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="about.html" class="nav-link">Conócenos</a></li>
+                    <li><a href="location.html" class="nav-link">Dónde nos encontramos</a></li>
+                    <li><a href="plans.html" class="nav-link active">Planes</a></li>
+                    <li><a href="teachers.html" class="nav-link">Profesores</a></li>
+                    <li><a href="catalog.html" class="nav-link">Catálogo de materiales</a></li>
+                    <li><a href="contact.html" class="nav-link">Contáctanos</a></li>
+                    <li><a href="faq.html" class="nav-link">Preguntas frecuentes</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="section-header-blue" style="background-color: #00407a;">
+            <h2>Planes disponibles</h2>
+            <p>Completa el registro y matricúlate.</p>
+        </div>
+
+        <!-- SECCIÓN ROQUETAS -->
+        <div style="background-color: #0084d6; color: white; text-align: center; padding: 1rem; margin-top: 1rem;">
+            <h3 style="font-size: 2rem;">Roquetas de Mar</h3>
+        </div>
+
+        <!-- Usamos plans-container en lugar de container -->
+        <div class="plans-container">
+            <div class="plans-grid">
+                
+                <!-- PLAN 1 ROQUETAS -->
+                <div class="plan-card">
+                    <div class="card-header">
+                        <h2 class="plan-title">PLAN 1 - TAEKWONDO</h2>
+                    </div>
+                    <div class="card-body">
+                        <p class="section-title">Niños de entre 4 y 13 años</p>
+                        
+                        <div class="divider-wrapper">
+                            <div class="divider-line"></div>
+                            <div class="badge-pill">Horarios</div>
+                        </div>
+                        <div class="info-text">
+                            18:00 a 19:00 para 5-8 años<br>19:00 a 20:00 para 9-12 años
+                        </div>
+                        
+                        <div class="divider-wrapper">
+                            <div class="divider-line"></div>
+                            <div class="badge-pill">Días disponibles</div>
+                        </div>
+                        <div class="info-text">
+                            Lunes, Miércoles, Viernes
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="footer-content">
+                            <span class="price-text">40€</span>
+                            <a href="register.html" class="select-button">¡Me interesa!</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PLAN 2 ROQUETAS -->
+                <div class="plan-card">
+                    <div class="card-header">
+                        <h2 class="plan-title">PLAN 2 - TAEKWONDO</h2>
+                    </div>
+                    <div class="card-body">
+                        <p class="section-title">Adolescentes y adultos</p>
+                        
+                        <div class="divider-wrapper">
+                            <div class="divider-line"></div>
+                            <div class="badge-pill">Horarios</div>
+                        </div>
+                        <div class="info-text">
+                            20:00 a 21:00 para adolescentes<br>21:00 a 22:30 para adultos
+                        </div>
+                        
+                        <div class="divider-wrapper">
+                            <div class="divider-line"></div>
+                            <div class="badge-pill">Días disponibles</div>
+                        </div>
+                        <div class="info-text">
+                            Martes, Jueves, Viernes
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="footer-content">
+                            <span class="price-text">50€</span>
+                            <a href="register.html" class="select-button">¡Me interesa!</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PLAN 3 ROQUETAS -->
+                <div class="plan-card">
+                    <div class="card-header">
+                        <h2 class="plan-title">PLAN 3 - KICKBOXING</h2>
+                    </div>
+                    <div class="card-body">
+                        <p class="section-title">Adolescentes y adultos</p>
+                        
+                        <div class="divider-wrapper">
+                            <div class="divider-line"></div>
+                            <div class="badge-pill">Horarios</div>
+                        </div>
+                        <div class="info-text">
+                            20:00 a 21:00 para adolescentes<br>21:00 a 22:30 para adultos
+                        </div>
+                        
+                        <div class="divider-wrapper">
+                            <div class="divider-line"></div>
+                            <div class="badge-pill">Días disponibles</div>
+                        </div>
+                        <div class="info-text">
+                            Lunes a Viernes
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="footer-content">
+                            <span class="price-text">50€</span>
+                            <a href="register.html" class="select-button">¡Me interesa!</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SECCIÓN VÍCAR -->
+        <div style="background-color: #0084d6; color: white; text-align: center; padding: 1rem; margin-top: 2rem;">
+            <h3 style="font-size: 2rem;">Vícar</h3>
+        </div>
+
+        <!-- Usamos plans-container en lugar de container -->
+        <div class="plans-container">
+            <div class="plans-grid">
+                
+                <!-- PLAN 1 VÍCAR -->
+                <div class="plan-card">
+                    <div class="card-header">
+                        <h2 class="plan-title">PLAN 1 - TAEKWONDO</h2>
+                    </div>
+                    <div class="card-body">
+                        <p class="section-title">Niños de entre 4 y 13 años</p>
+                        
+                        <div class="divider-wrapper">
+                            <div class="divider-line"></div>
+                            <div class="badge-pill">Horarios</div>
+                        </div>
+                        <div class="info-text">
+                            18:00 a 19:00 para 5-8 años<br>19:00 a 20:00 para 9-12 años
+                        </div>
+                        
+                        <div class="divider-wrapper">
+                            <div class="divider-line"></div>
+                            <div class="badge-pill">Días disponibles</div>
+                        </div>
+                        <div class="info-text">
+                            Martes y Jueves
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="footer-content">
+                            <span class="price-text">35€</span>
+                            <a href="register.html" class="select-button">¡Me interesa!</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PLAN 2 VÍCAR -->
+                <div class="plan-card">
+                    <div class="card-header">
+                        <h2 class="plan-title">PLAN 2 - KICKBOXING</h2>
+                    </div>
+                    <div class="card-body">
+                        <p class="section-title">Adolescentes y adultos</p>
+                        
+                        <div class="divider-wrapper">
+                            <div class="divider-line"></div>
+                            <div class="badge-pill">Horarios</div>
+                        </div>
+                        <div class="info-text">
+                            20:00 a 21:00 para adolescentes<br>21:00 a 22:30 para adultos
+                        </div>
+                        
+                        <div class="divider-wrapper">
+                            <div class="divider-line"></div>
+                            <div class="badge-pill">Días disponibles</div>
+                        </div>
+                        <div class="info-text">
+                            Martes, Jueves y Sábados
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="footer-content">
+                            <span class="price-text">45€</span>
+                            <a href="register.html" class="select-button">¡Me interesa!</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SECCIÓN ALMERIMAR -->
+        <div style="background-color: #0084d6; color: white; text-align: center; padding: 1rem; margin-top: 2rem;">
+            <h3 style="font-size: 2rem;">Almerimar</h3>
+        </div>
+
+        <!-- Usamos plans-container en lugar de container -->
+        <div class="plans-container" style="padding: 2rem; text-align: center;">
+            <p>Próximamente horarios disponibles.</p>
+        </div>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-logo-container">
+            <div class="footer-logo">
+                <img src="imagenes/logo.svg" alt="Logo Footer">
+            </div>
+        </div>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>Clubs</h3>
+                <a href="location.html">Roquetas de mar</a>
+                <a href="location.html">Vícar</a>
+                <a href="location.html">Almerimar</a>
+            </div>
+            <div class="footer-col">
+                <h3>Enlaces de interés</h3>
+                <a href="faq.html">FAQ</a>
+                <a href="terminos.html">Términos y condiciones</a>
+                <a href="about.html">Conócenos</a>
+            </div>
+            <div class="footer-col">
+                <h3>Contáctanos</h3>
+                <a href="contact.html" target="_blank">Instagram</a>
+                <a href="contact.html">correo@correo.com</a>
+                <a href="contact.html">666 66 66 66</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>"La cortesía es lo único que nos diferencia de los animales." — <strong>Maestro Choi Hong-Hi</strong></p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

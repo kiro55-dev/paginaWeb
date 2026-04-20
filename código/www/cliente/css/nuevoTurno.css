@@ -1,0 +1,317 @@
+#contenedor-planes {
+    display: flex;           /* Activa el modelo flexible */
+    flex-wrap: wrap;         /* Permite que las tarjetas bajen si no caben */
+    gap: 20px;               /* Define la separación exacta entre tarjetas */
+    justify-content: center; /* Centra las tarjetas en el espacio disponible */
+    align-items: flex-start; /* Alinea las tarjetas al inicio verticalmente */
+    width: 100%;             /* Asegura que ocupe el ancho del main */
+}
+.plan-card {
+    width: 344px;
+    max-width: 100%;
+    
+    /* CAMBIO IMPORTANTE AQUÍ: */
+    margin: 0;  /* Eliminamos el '20px auto' anterior */
+    
+    background: white;
+    border: 2px solid #0072BE;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+}
+
+/* CABECERA AZUL CENTRADA */
+.card-header {
+    background-color: #0072BE;
+    color: white;
+    padding: 18px 15px;
+    text-align: center; /* CENTRADO */
+}
+
+.plan-title {
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* CUERPO DE LA TARJETA */
+.card-body {
+    padding: 20px 0 65px 0; /* Sin padding lateral para que las líneas toquen los bordes */
+    text-align: center;
+}
+
+.section-title {
+    font-size: 19px;
+    margin-bottom: 5px;
+    font-weight: 600;
+    padding: 0 20px;
+}
+
+/* CONTENEDOR PARA LAS LÍNEAS DIVISORIAS */
+.badge-divider {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 15px 0 10px 0;
+}
+
+/* La línea horizontal */
+.badge-divider::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: #0072BE;
+    opacity: 0.3; /* Línea suave */
+    z-index: 1;
+}
+
+.badge {
+    position: relative;
+    z-index: 2; /* Por encima de la línea */
+    display: inline-block;
+    background: #EAF4FF; /* Color azul muy clarito */
+    border: 1px solid #91BAE6;
+    border-radius: 20px;
+    padding: 2px 18px;
+    font-size: 17px;
+    color: #333;
+}
+
+.info-text {
+    font-size: 16px;
+    line-height: 1.4;
+    color: #000;
+    padding: 0 20px;
+}
+
+/* PIE DE TARJETA CON EFECTO OLA */
+.card-footer {
+    background-color: #0072BE;
+    height: 110px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 20px;
+    overflow: visible;
+}
+
+/* EL CÍRCULO DEL PRECIO (Efecto Ola más ancho) */
+.price-circle {
+    width: 80%; /* Más ancho que la tarjeta para crear la curva suave */
+    height: 140px;
+    background: #0072BE;
+    border-radius: 50%; /* Crea el arco */
+    position: absolute;
+    top: -55px; /* Sube para crear la curva en el cuerpo blanco */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.price-text {
+    color: white;
+    font-size: 60px; /* Tamaño grande como la imagen */
+    font-weight: 800;
+    transform: translateY(-25px); /* Ajusta el texto dentro de la curva */
+}
+
+/* BOTÓN SELECCIONAR */
+.select-button {
+    background: #FBCC00;
+    border: none;
+    border-radius: 35px;
+    width: 80%;
+    padding: 12px;
+    font-size: 32px;
+    font-weight: 700;
+    color: #000;
+    cursor: pointer;
+    z-index: 10;
+    transition: 0.3s;
+    box-shadow: 0 4px 0px #d4ad00; /* Efecto de profundidad */
+}
+
+.select-button:hover {
+    transform: translateY(-2px);
+    background: #ffd726;
+}
+
+
+/* Barra lateral */
+#right-sidebar {
+
+    /* Define el ancho de la barra */
+    width: 100%;
+    max-width: 300px;
+    padding: 16px;
+    overflow-y: auto;
+    
+    /* PROPIEDADES A MODIFICAR/AÑADIR: */
+    
+    /* 1. Fondo de la barra (ej. un azul muy claro para diferenciar) */
+    background-color: #1976d2; /* Un azul claro (#e3f2fd) */
+    
+    /* 2. Color del texto dentro de la barra */
+    color: white; /* El azul fuerte que especificaste */
+    position: relative;
+}
+
+.resumen-title-simple {
+    color: white; /* Hereda del padre */
+    padding: 10px 0;
+    margin-top: 20px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+#resumen-detalles {
+    padding: 10px 0; /* Espacio superior e inferior */
+    /* La línea divisoria se maneja ahora en JS para que solo aparezca si hay ítems */
+    min-height: 40px; 
+    border-bottom: 2px solid rgba(255, 255, 255, 0.7); /* Línea separadora */
+
+}
+
+.resumen-vacio {
+    font-style: italic;
+    color: rgba(255,255,255, 0.7); /* Blanco semitransparente sobre azul */
+    text-align: center;
+    font-size: 0.9em;
+}
+
+.resumen-total-linea {
+    /* Fondo para la línea total, lo hacemos un poco más oscuro si el fondo de la sidebar es azul */
+    padding: 10px 5px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1em;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+.submit-container {
+    display: flex;
+    justify-content: center; /* Centrado */
+    flex-direction: column; /* Apilar los recuadros verticalmente */
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    justify-content: center;
+    width: 80%;
+    margin-bottom: 2rem; /* Evita desplazarlo */
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: #FBCC00;
+    color: black;
+    padding: 15px 80px;
+    border-radius: 30px;
+    font-family: 'Istok Web', sans-serif;
+    font-size: 36px;
+    text-decoration: none;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+.textoPago {
+    text-align: center;
+}
+
+
+@media (max-width: 930px) {
+    
+    /* 1. Cambiamos la dirección del contenedor principal */
+    .main-layout {
+        display: flex;
+        flex-direction: column; /* Elementos uno debajo del otro */
+    }
+
+    /* 3. Arreglamos la barra lateral derecha (ahora estará abajo) */
+    aside#right-sidebar {
+        width: auto;      /* Que ocupe todo el ancho de la pantalla */
+        max-width: none;  /* Quitamos el límite de 300px */
+        position: relative; /* Evita que flote de forma extraña */
+        box-sizing: border-box;
+        margin-top: 20px;
+        /* Opcional: Centrar texto en móvil */
+        text-align: center; 
+        margin-left: 280px;
+    }
+    
+    /* Ajuste para que el botón de pagar se vea bien abajo */
+    .submit-container {
+        position: static; /* Ya no absoluto, para que fluya con el contenido */
+        transform: none;  /* Quitamos el centrado antiguo */
+        width: 100%;
+        margin-top: 20px;
+    }
+    /* 1. Contenedor de la tarjeta */
+    .pago-pendiente {
+        width: 95%; /* Ocupa todo el espacio disponible */
+        box-sizing: border-box; /* IMPORTANTE: Para que el padding no rompa el ancho */
+        
+        /* Cambiamos a columna para que el nombre quede arriba y el precio abajo */
+        flex-direction: column; 
+        align-items: flex-start; /* Todo alineado a la izquierda */
+        gap: 10px; /* Espacio entre nombre y precio */
+        
+        /* Ajuste de fuente para móvil */
+        font-size: 16px; 
+    }
+
+    /* 2. Parte superior: Nombre y Arte */
+    .pago-info {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap; /* Si el nombre es muy largo, que baje */
+    }
+
+    /* 3. Parte inferior: Precio y Checkbox */
+    .precio-circulo {
+        width: 100%;
+        display: flex;
+        justify-content: space-between; /* Precio a la izq, Checkbox a la derecha */
+        align-items: center;
+        border-top: 1px solid #ccc; /* Una línea fina para separar */
+        padding-top: 5px;
+        margin-top: 5px;
+    }
+
+    /* Hacemos el checkbox más grande para el dedo */
+    .marcar-pago {
+        width: 30px;
+        height: 30px;
+    }
+
+    .barra-resumen {
+    
+    margin-right: 2.5%;
+    }
+}
+
+@media (max-width: 768px) {
+    aside#right-sidebar {
+        margin-left: 0; /* Quitamos el margen porque la barra izq ya no molesta */
+        width: 100%;    /* Aquí sí podemos volver a usar 100% si queremos */
+    }
+}

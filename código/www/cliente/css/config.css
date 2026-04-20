@@ -1,0 +1,380 @@
+/* El bloque de la cuenta centra sus propios elementos */
+.cuenta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px; /* Espacio entre imagen y correo */
+    text-align: center;
+    text-decoration: none;
+    color: black;
+
+
+}
+
+.cuenta:visited {
+    color: black;
+}
+
+.correo-grande {
+    font-size: 1.8rem;
+    text-decoration: none;
+
+}
+
+
+.cta-button {
+    display: flex;
+    margin: 0 auto;
+    width: 210px;
+    background-color: #FBCC00;
+    color: var(--dark-text);
+    padding: 4px 30px;
+    border-radius: 30px;
+    font-family: 'Istok Web', sans-serif;
+    font-size: 1.5rem;
+    text-decoration: none;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin-top: 1rem;
+    justify-content: center;
+    border: none;
+}
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+.modal {
+    display: none; /* Asegura que esté oculto por defecto */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-contenido {
+    background-color: white;
+    padding: 30px; /* Más padding para el diseño */
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    width: 90%; /* Un poco más ancho para móviles */
+    max-width: 600px; /* Ancho máximo para pantallas grandes */
+    position: relative;
+    text-align: center; /* Centrar todo el texto por defecto */
+    border: 3px solid red; /* Borde rojo alrededor */
+    box-sizing: border-box; /* Asegura que el padding y borde se incluyan en el width */
+}
+
+/* Ocultar la 'x' de cerrar si no la necesitas */
+.cerrar-btn {
+    display: none; /* Ocultamos el botón de cerrar 'x' si no queremos que lo cierren fácilmente */
+}
+
+/* Ícono de Advertencia */
+.icono-advertencia {
+    color: red; /* Color rojo del ícono */
+    font-size: 4rem; /* Tamaño grande del ícono */
+    margin-bottom: 20px;
+}
+.icono-advertencia .fas {
+    /* Asegura que el ícono esté centrado si el div padre no lo centra directamente */
+    display: block;
+    margin: 0 auto;
+}
+
+/* Título */
+.modal-contenido h2 {
+    font-size: 1.8rem; /* Tamaño del título */
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Párrafos de texto */
+.modal-contenido p {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    text-align: left; /* Alinea los párrafos a la izquierda para mejor lectura */
+}
+
+/* Contenedor de los botones */
+.modal-acciones {
+    display: flex;
+    justify-content: center; /* Centra los botones */
+    gap: 20px; /* Espacio entre los botones */
+    margin-top: 30px;
+}
+
+/* Estilo del botón Cancelar (amarillo) */
+.boton-cancelar {
+    background-color: #FBCC00; /* Amarillo */
+    color: black;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.boton-cancelar:hover {
+    background-color: #e0b000; /* Un tono más oscuro al pasar el ratón */
+}
+
+/* Estilo del botón Eliminar (naranja/rojo) */
+.boton-eliminar {
+    background-color: #ffffff; /* Naranja rojizo */
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.boton-eliminar:hover {
+    background-color: #c70039; /* Un tono más oscuro al pasar el ratón */
+}
+
+#abrirModalEliminar {
+    display: flex;
+    margin: 0 auto;
+    color: red;
+    text-decoration: underline;
+    margin-top: 1rem;
+    border: none;
+    background-color: white;
+}
+
+.tablas {
+    display: flex;
+    justify-content:center;
+    margin-top: 20px;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.tabla {
+    display: flex;
+    flex-direction: column;
+    width: 40%;
+    border: 2px solid #023E7D; /* Mejor border-bottom para listas */
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.titulo {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 2px solid #023E7D;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    background-color: #1976d2;
+    overflow: hidden;
+}
+
+.elemento {
+    display: flex;
+    border-bottom: 1px solid #91BAE6; /* Mejor border-bottom para listas */
+    padding: 10px;
+    display: flex;
+}
+
+.elemento:last-child {
+    border-bottom: none;
+}
+
+.variable {
+    display: flex;
+
+}
+
+.valor {
+    display: flex;
+    margin: 0 auto;
+
+}
+
+.editar {
+    border: none;
+    background-color: white;
+    cursor: pointer;
+}
+
+.editar:hover {
+    box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
+    transition: 0.3s;
+}
+.switch-input {
+    display: none;
+}
+
+.switch {
+    width: 38px;
+    min-width: 38px;
+    height: 20px;
+    background: #ccc;
+    border-radius: 20px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.switch::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-radius: 50%;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.2s;
+}
+
+/* ON */
+.switch-input:checked + .switch {
+    background: #1976d2;
+}
+
+.switch-input:checked + .switch::after {
+    transform: translateX(18px);
+}
+
+/* Cuando la pantalla sea de 768px o menos (tablets y móviles) */
+@media (max-width: 1050px) {
+    .tablas {
+        flex-direction: column; /* Pone una tabla debajo de la otra */
+        align-items: center;
+        gap: 20px;
+    }
+
+    .tabla {
+        width: 90%; /* Ocupa casi todo el ancho en móviles */
+    }
+}
+
+/* Estilo para los desplegables dentro de la tabla */
+.estilo-select {
+    border: 1px solid #ccc;
+    background-color: transparent;
+    padding: 0px 10px;
+    border-radius: 5px;
+    font-family: inherit; /* Hereda la fuente de tu web */
+    font-size: 1rem;
+    color: #333;
+    cursor: pointer;
+    outline: none;
+    width: 100%;
+    max-width: 250px; /* Evita que sea excesivamente ancho */
+    text-align: center;
+    background-color: rgb(0,0,0,0.03);
+}
+
+.estilo-select:hover {
+    border-color: #1976d2; /* Mismo azul que tus títulos al pasar el mouse */
+}
+
+/* Ajuste para pantallas pequeñas */
+@media (max-width: 768px) {
+    .estilo-select {
+        font-size: 0.9rem; /* Un poco más pequeño en móviles */
+    }
+}
+
+.desplegable {
+    margin: 0 0 0 auto;
+
+}
+
+/* POPUP */
+
+/* Fondo oscuro que cubre toda la pantalla */
+.modal-overlay {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Fondo semitransparente */
+    justify-content: center;
+    align-items: center;
+}
+
+/* El contenedor blanco del popup (reutilizando y ampliando tus estilos) */
+.popup-contenido {
+    background-color: white;
+    padding: 20px;
+    border: 2px solid #023E7D;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 350px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    display: flex; /* Para flex-direction column */
+    flex-direction: column;
+}
+
+/* Título dentro del popup */
+.titulo-popup {
+    font-size: 1.2rem;
+    font-weight: none;
+    color: black;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* Inputs */
+.casilla {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-top: 5px;
+    width: 100%;
+    box-sizing: border-box; /* Para que el padding no rompa el ancho */
+}
+
+/* Botón cancelar simple (texto) */
+.boton-cancelar-texto {
+    background: none;
+    border: none;
+    color: #666;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+.submit-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+
+/* Tus estilos originales mantenidos */
+.advertencia {
+    color: red;
+    font-size: 0.7rem;
+    margin-top: 2px;
+}
+.introducir {
+    margin-top: 10px;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+.mensaje {
+    font-size: 0.8rem;
+    color: #555;
+    margin-top: 15px;
+    line-height: 1.4;
+}

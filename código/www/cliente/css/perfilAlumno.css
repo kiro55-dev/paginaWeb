@@ -1,0 +1,265 @@
+.submit-container{
+    display: flex;
+    align-items: center;
+    align-content: center;
+    align-self: center;
+}
+
+.cta-button {
+    display: flex;
+    justify-content: center;
+    background-color: #FBCC00;
+    color: var(--dark-text);
+    padding: 4px 30px;
+    border-radius: 30px;
+    font-family: 'Istok Web', sans-serif;
+    font-size: 1.5rem;
+    text-decoration: none;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin-top: 1rem;
+    width: 220px;
+    text-align: center;
+}
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+.perfil {
+    align-items: center;
+    align-content: center;
+    align-self: center;
+    font-size: 2rem;
+}
+
+#foto-perfil {
+    border-radius: 50%;
+    max-height: 166px;
+    max-width: 166px;
+}
+
+.modal {
+    display: none; /* Asegura que esté oculto por defecto */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-contenido {
+    background-color: white;
+    padding: 30px; /* Más padding para el diseño */
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    width: 90%; /* Un poco más ancho para móviles */
+    max-width: 600px; /* Ancho máximo para pantallas grandes */
+    position: relative;
+    text-align: center; /* Centrar todo el texto por defecto */
+    border: 3px solid red; /* Borde rojo alrededor */
+    box-sizing: border-box; /* Asegura que el padding y borde se incluyan en el width */
+}
+
+/* Ocultar la 'x' de cerrar si no la necesitas */
+.cerrar-btn {
+    display: none; /* Ocultamos el botón de cerrar 'x' si no queremos que lo cierren fácilmente */
+}
+
+/* Ícono de Advertencia */
+.icono-advertencia {
+    color: red; /* Color rojo del ícono */
+    font-size: 4rem; /* Tamaño grande del ícono */
+    margin-bottom: 20px;
+}
+.icono-advertencia .fas {
+    /* Asegura que el ícono esté centrado si el div padre no lo centra directamente */
+    display: block;
+    margin: 0 auto;
+}
+
+/* Título */
+.modal-contenido h2 {
+    font-size: 1.8rem; /* Tamaño del título */
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Párrafos de texto */
+.modal-contenido p {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    text-align: left; /* Alinea los párrafos a la izquierda para mejor lectura */
+}
+
+/* Contenedor de los botones */
+.modal-acciones {
+    display: flex;
+    justify-content: center; /* Centra los botones */
+    gap: 20px; /* Espacio entre los botones */
+    margin-top: 30px;
+}
+
+/* Estilo del botón Cancelar (amarillo) */
+.boton-cancelar {
+    background-color: #FBCC00; /* Amarillo */
+    color: black;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.boton-cancelar:hover {
+    background-color: #e0b000; /* Un tono más oscuro al pasar el ratón */
+}
+
+/* Estilo del botón Eliminar (naranja/rojo) */
+.boton-eliminar {
+    background-color: #FF5733; /* Naranja rojizo */
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.boton-eliminar:hover {
+    background-color: #c70039; /* Un tono más oscuro al pasar el ratón */
+}
+
+#abrirModalEliminar {
+    color: red;
+    text-decoration: underline;
+    margin: 0 auto;
+    margin-top: 1rem;
+    width: 200px;
+    background: none;
+    border: none;
+}
+
+
+/* IA */
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas iguales */
+    gap: 20px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Estilos Generales de las Tarjetas */
+.card {
+    border: 2px solid #023E7D;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.card-header {
+    background-color: #1976d2;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: bold;
+    border-bottom: 1px solid var(--primary-blue);
+}
+
+/* La tarjeta grande de la izquierda tiene el header azul */
+.card.main-profile .card-header {
+    background-color: #1976d2;
+    color: white;
+    font-size: 1.8em;
+    padding: 20px;
+    border-bottom: none;
+}
+
+.card-body {
+    padding: 3px 15px;
+}
+
+/* Estilos específicos para la columna izquierda (Datos personales) */
+.info-section {
+    padding: 15px 0;
+    border-bottom: 1px solid #1976d2;
+    width: 100%;
+}
+
+
+.info-section:last-child {
+    border-bottom: none;
+}
+.info-row {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+.label {
+    font-weight: normal; 
+}
+
+/* Estilos para las tablas/listas de la derecha */
+.item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.list-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #1976d2;
+}
+.list-row:last-child {
+    border-bottom: none;
+}
+
+.gym-name {
+    text-align: center;
+    width: 100%;
+    padding: 5px;
+}
+
+.row-details {
+    text-align: right;
+    font-size: 0.9em;
+    color: #555;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+}
+
+#alumno-correo {
+   text-align: center;
+   width: 100%; 
+}
+
+.perfil {
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+    margin-bottom: 50px;
+}

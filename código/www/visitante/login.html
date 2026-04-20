@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Club Taekwon-Do Roquetas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <header class="main-header">
+        <div class="top-bar">
+            <div class="container top-bar-content">
+                <a href="index.html" class="logo-area">
+                    <img src="imagenes/logo.svg" alt="Logo" class="logo-img" />
+                    <h1 class="site-title">Club Taekwon-Do Roquetas</h1>
+                </a>
+                <div class="top-actions">
+                    <a href="https://wa.me/34600000000" target="_blank" class="icon-btn btn-whatsapp" title="WhatsApp"><i class='bx bxl-whatsapp'></i></a>
+                    <a href="https://instagram.com/tuclub" target="_blank" class="icon-btn btn-instagram" title="Instagram"><i class='bx bxl-instagram'></i></a>
+                    <a href="mailto:correo@correo.com" class="icon-btn btn-gmail" title="Enviar correo"><i class='bx bxl-gmail'></i></a>
+                    <a href="login.html" class="icon-btn btn-login" title="Iniciar sesión"><i class='bx bxs-user'></i></a>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <div class="container nav-container">
+                <div class="mobile-header"><span class="menu-label">Menú</span><button id="mobile-menu-btn" class="menu-toggle">☰</button></div>
+                <ul id="main-menu-list" class="menu-list">
+                    <li><a href="index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="about.html" class="nav-link">Conócenos</a></li>
+                    <li><a href="location.html" class="nav-link">Dónde nos encontramos</a></li>
+                    <li><a href="plans.html" class="nav-link">Planes</a></li>
+                    <li><a href="teachers.html" class="nav-link">Profesores</a></li>
+                    <li><a href="catalog.html" class="nav-link">Catálogo de materiales</a></li>
+                    <li><a href="contact.html" class="nav-link">Contáctanos</a></li>
+                    <li><a href="faq.html" class="nav-link">Preguntas frecuentes</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+   <main class="auth-container">
+    <div class="auth-form-side">
+        <h2 class="auth-title">Iniciar sesión</h2>
+        
+        <div id="g_id_onload"
+             data-client_id="453665651650-ht279mkddjmji0tjbuq8lqvtdgbhgnlp.apps.googleusercontent.com"
+             data-context="signin"
+             data-ux_mode="popup"
+             data-callback="handleCredentialResponse"
+             data-auto_prompt="false">
+        </div>
+
+        <div class="google-btn-wrapper" style="display:flex; justify-content:center; width:100%;">
+            <div class="g_id_signin"
+                 data-type="standard"
+                 data-shape="pill"
+                 data-theme="outline"
+                 data-text="signin_with" 
+                 data-size="large"
+                 data-logo_alignment="left"
+                 data-width="400">
+            </div>
+        </div>
+        <div class="form-divider">o</div>
+        
+        <form id="login-form" novalidate>
+            <div class="form-group">
+                <label class="form-label">Correo electrónico</label>
+                <input type="email" name="correo" id="login-email" placeholder="ejemplo@correo.com" class="form-input" required />
+                <div id="error-email" style="color: red; font-size: 0.85rem; margin-top: 5px; display: none;"></div>
+            </div>
+
+          <div class="form-group" style="text-align: right; font-size: 0.8rem; margin-bottom: 1rem;">
+
+                <p style="margin:0">¿No tienes cuenta? <a href="register.html" style="font-weight: bold; text-decoration: underline;">Regístrate</a></p>
+
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Contraseña</label>
+                
+                <input type="password" name="contrasena" id="login-password" placeholder="*****************" class="form-input" required />
+                <div id="error-password" style="color: red; font-size: 0.85rem; margin-top: 5px; display: none;">
+                    • La contraseña es incorrecta.
+                </div>
+            </div>
+
+            <div class="form-checkbox-group">
+                <input type="checkbox" id="remember" name="remember">
+                <label for="remember">Recordar</label>
+            </div>
+
+            <div id="error-general" style="color: red; text-align: center; margin-top: 10px; display: none;"></div>
+
+            <div style="margin-top:1rem;">
+                <button type="submit" id="btn-login" class="btn btn-primary" style="width: auto; padding: 0.75rem 3rem;">Continuar</button>
+            </div>
+        </form>
+    </div>
+    <div class="auth-image-side">
+        <img src="imagenes/login.svg" alt="Clase" />
+    </div>
+</main>
+
+        <footer class="main-footer">
+        <div class="footer-logo-container">
+            <div class="footer-logo">
+                <img src="imagenes/logo.svg" alt="Logo Footer">
+            </div>
+        </div>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>Clubs</h3>
+                <a href="location.html">Roquetas de mar</a>
+                <a href="location.html">Vícar</a>
+                <a href="location.html">Almerimar</a>
+            </div>
+            <div class="footer-col">
+                <h3>Enlaces de interés</h3>
+                <a href="faq.html">FAQ</a>
+                <a href="terminos.html">Términos y condiciones</a>
+                <a href="about.html">Conócenos</a>
+            </div>
+            <div class="footer-col">
+                <h3>Contáctanos</h3>
+                <a href="contact.html" target="_blank">Instagram</a>
+                <a href="contact.html">correo@correo.com</a>
+                <a href="contact.html">666 66 66 66</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>"La cortesía es lo único que nos diferencia de los animales." — <strong>Maestro Choi Hong-Hi</strong></p>
+        </div>
+    </footer>
+	<script src="js/api.js"></script>
+    <script src="js/login.js"></script>
+    <script src="js/google-login.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

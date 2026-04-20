@@ -1,0 +1,137 @@
+/* --- Contenedor Principal Flexbox --- */
+/* Esto cumple tu requisito de que las secciones estén en un flexbox */
+.form-container {
+    display: flex;
+    flex-wrap: wrap; /* Para que baje en pantallas pequeñas */
+    max-width: 1500px;
+    margin: 0 auto;
+    margin-top: 1rem;
+    align-content: center;
+    gap: 15%;
+}
+
+/* Columnas (Izquierda y Derecha) */
+.column {
+    flex: 1; /* Ocupan el mismo espacio */
+    min-width: 300px; /* Ancho mínimo para móviles */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Títulos de Sección */
+
+
+h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-align: left; /* Títulos secundarios alineados a la izquierda */
+}
+
+/* Estilos de los Inputs y Labels */
+.form-group {
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+main label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 1rem;
+    color: #000;
+}
+
+.required {
+    color: red;
+    margin-right: 4px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #000; /* Borde negro fino como la imagen */
+    border-radius: 4px;
+    font-size: 0.9rem;
+    color: #555;
+    box-sizing: border-box; /* Para que el padding no rompa el ancho */
+}
+
+/* Fila Flex para campos divididos (ej: Sexo y Fecha) */
+.flex-row {
+    display: flex;
+    gap: 20px;
+}
+.flex-row .form-group {
+    flex: 1;
+}
+
+/* Estilos específicos de Checkboxes (Condiciones) */
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 25px;
+    height: 25px;
+    margin-top: 0;
+    cursor: pointer;
+    accent-color: black;
+    flex-shrink: 0; /* Evita que el checkbox se aplaste */
+}
+
+.checkbox-group label {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    margin-bottom: 0;
+}
+
+.small-text {
+    font-size: 0.8rem;
+    color: #333;
+    margin-top: 5px;
+    margin-left: 35px; /* Indentación para alinearse con el texto del check */
+    margin-bottom: 15px;
+}
+
+/* Botón de Enviar */
+.submit-container {
+    display: flex;
+    justify-content: center; /* Centrado */
+    margin-top: 20px;
+    width: 100%;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: #FBCC00;
+    color: var(--dark-text);
+    padding: 15px 80px;
+    border-radius: 30px;
+    font-family: 'Istok Web', sans-serif;
+    font-size: 36px;
+    text-decoration: none;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border:none;
+    cursor: pointer;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+.apartado {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    text-align: center;
+    text-align: center;
+}

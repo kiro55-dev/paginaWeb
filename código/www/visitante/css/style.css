@@ -1,0 +1,913 @@
+/* ==========================================================================
+   1. VARIABLES Y CONFIGURACIÓN BASE
+   ========================================================================== */
+:root {
+    --tkd-blue: #005696;
+    --tkd-dark: #0e2b4b;
+    --tkd-yellow: #fecf09;
+    --tkd-yellow-hover: #eab308;
+    --tkd-light-blue: #009fe3;
+    --bg-gray: #f9fafb;
+    --text-main: #111827;
+    --text-light: #4b5563;
+    --white: #ffffff;
+    --font-main: 'Roboto', sans-serif;
+    --border-color: #d1d5db;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-gray);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a { text-decoration: none; color: inherit; transition: color 0.3s; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* Contenedor global para limitar el ancho */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+
+/* ==========================================================================
+   2. HEADER Y NAVEGACIÓN
+   ========================================================================== */
+.main-header {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    background-color: var(--white);
+    position: relative;
+    z-index: 100;
+}
+
+.top-bar { border-bottom: 1px solid #eee; }
+
+.top-bar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+}
+
+/* Área del Logo */
+.logo-area { display: flex; align-items: center; gap: 1rem; }
+.logo-img {
+    width: 74px; height: 74px;
+    border-radius: 70%;
+    object-fit: contain;
+}
+.site-title { font-size: 1.5rem; font-weight: 400; color: #000; }
+
+/* Menú de Navegación (Nav) */
+.main-nav { background-color: #0072BE; color: white; }
+.nav-container { display: flex; justify-content: center; position: relative; }
+.menu-list { display: flex; }
+
+.nav-link {
+    display: block;
+    padding: 1rem 1.5rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+.nav-link:hover { color: var(--tkd-yellow); }
+.nav-link.active {
+    background-color: var(--tkd-yellow);
+    color: black;
+    border-radius: 99px;
+    margin: 0.2rem 0.5rem;
+    padding: 0.8rem 1.5rem;
+}
+
+/* Header móvil (oculto en PC) */
+.mobile-header { display: none; }
+
+
+/* ==========================================================================
+   3. BOTONES E ICONOS SOCIALES
+   ========================================================================== */
+/* Botones Redondos (Redes Sociales) */
+.top-actions { display: flex; gap: 1rem; align-items: center; }
+
+.icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;   /* 40px */
+    height: 2.5rem;  /* 40px */
+    border-radius: 50%;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 1.5rem;
+    color: white;
+}
+.icon-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Colores Específicos */
+.btn-whatsapp { background-color: #25D366; }
+.btn-whatsapp:hover { background-color: #1ebc57; }
+
+.btn-instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+.btn-instagram:hover { opacity: 0.9; }
+
+.btn-gmail { background-color: #EA4335; }
+.btn-gmail:hover { background-color: #d3382c; }
+
+.btn-login {
+    background-color: white;
+    color: #555;
+    border: 2px solid #ddd;
+}
+.btn-login:hover {
+    border-color: var(--tkd-blue);
+    color: var(--tkd-blue);
+}
+
+/* Botones Generales (CTA) */
+.btn {
+    display: inline-block; padding: 0.75rem 2.5rem;
+    border-radius: 99px; font-weight: bold;
+    text-transform: uppercase; transition: all 0.2s;
+    cursor: pointer; border: none; text-align: center;
+}
+.btn-primary {
+    background-color: var(--tkd-yellow); color: black;
+    box-shadow: 0 4px 14px rgba(254,207,9,0.5);
+    font-size: 1.25rem;
+}
+.btn-primary:hover { background-color: var(--tkd-yellow-hover); transform: translateY(-2px); }
+.link-secondary { color: white; text-decoration: underline; margin-left: 1rem; }
+
+
+/* ==========================================================================
+   4. SECCIÓN HERO (PORTADA INDEX)
+   ========================================================================== */
+.hero-section {
+    position: relative; height: 600px;
+    display: flex; align-items: center;
+    background-color: #111; overflow: hidden;
+}
+.hero-bg {
+    position: absolute; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.6;
+}
+.hero-content { position: relative; z-index: 10; width: 100%; }
+.hero-text-box { max-width: 600px; color: white; padding-left: 2rem; }
+.hero-title { font-size: 3.5rem; font-weight: 900; line-height: 1.1; margin-bottom: 0.5rem; text-transform: uppercase; }
+.hero-subtitle { font-size: 1.5rem; font-weight: 700; margin-bottom: 2rem; text-transform: uppercase; }
+.hero-buttons { margin-bottom: 2rem; }
+.hero-features { margin-top: 2rem; }
+.features-title { font-size: 1.5rem; margin-bottom: 1rem; }
+.features-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+
+
+/* ==========================================================================
+   5. INFO GRID (FULL WIDTH REAL - SIN MÁRGENES)
+   ========================================================================== */
+
+/* 1. EL TRUCO PARA ROMPER LOS MÁRGENES (Breakout) */
+.info-section {
+    background-color: #0072BE !important; /* Tu nuevo azul claro */
+    width: 100vw !important; /* Forzar ancho de la ventana entera */
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw !important; /* Tirar hacia la izquierda fuera del contenedor */
+    margin-right: -50vw !important; /* Tirar hacia la derecha fuera del contenedor */
+    padding: 0 !important;
+    box-sizing: border-box;
+}
+
+/* 2. LA CABECERA (Para que no se la "coma" el azul de abajo) */
+.section-header-blue { 
+    background-color: #023E7D !important; /* Azul OSCURO para contrastar con el claro */
+    color: white !important; 
+    text-align: center; 
+    padding: 3rem 1rem 2rem 1rem !important; /* Más padding abajo para separar */
+    width: 100%;
+    margin: 0;
+}
+.section-header-blue h2 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+
+/* 3. EL CONTENEDOR INTERNO (Para que el texto no se pegue a los bordes de la pantalla) */
+.info-grid {
+    background-color: transparent !important;
+    width: 100%;
+    max-width: 1200px; /* Ancho máximo del contenido */
+    margin: 0 auto; /* Centrar el contenido en medio del fondo azul */
+    padding: 4rem 1rem !important; /* Espacio interno */
+}
+
+/* 4. LAS FILAS (Alineación Imagen-Texto) */
+.info-row {
+    display: flex !important;
+    width: 100%;
+    align-items: center !important; 
+    gap: 5rem !important; /* Separación amplia */
+    margin-bottom: 5rem !important; 
+    flex-direction: row !important; /* Respetar orden HTML */
+}
+
+/* 5. TEXTO (Blanco sobre tu azul #0072BE) */
+.info-text, 
+.info-text.bg-dark {
+    background-color: transparent !important;
+    background: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    width: 50%;
+    color: white !important;
+}
+
+.info-text p {
+    color: white !important;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+    opacity: 0.95;
+}
+
+/* Detalles de color */
+.info-text p[style*="color: var(--tkd-yellow)"] {
+    color: #fecf09 !important; 
+    font-weight: bold;
+}
+
+.tkd-terms li { color: #fecf09 !important; font-weight: bold; margin-bottom: 0.5rem; }
+.tkd-terms span { color: white !important; font-weight: normal; }
+
+/* 6. IMÁGENES */
+.info-image {
+    width: 50%;
+    display: flex;
+}
+.info-image img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15); /* Sombra suave para resaltar sobre el azul */
+}
+
+/* 7. MÓVIL */
+@media (max-width: 768px) {
+    .info-section {
+        width: 100% !important; /* En móvil volvemos a la normalidad */
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        left: 0;
+    }
+    .info-row {
+        flex-direction: column !important;
+        gap: 2rem !important;
+    }
+    .info-row.reverse { flex-direction: column-reverse !important; }
+    .info-image, .info-text { width: 100%; }
+}
+
+
+/* ==========================================================================
+   6. ABOUT PAGE (BLOQUES SEPARADOS)
+   ========================================================================== */
+.page-header {
+    background-color: #023E7D;
+    color: white;
+    text-align: center;
+    padding: 3rem 1rem;
+    margin-bottom: 3rem;
+}
+.page-header h1 { font-size: 2.5rem; font-weight: 700; }
+
+.about-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 4rem;
+}
+
+/* Versión PC Lado a Lado */
+@media (min-width: 768px) {
+    .about-row { flex-direction: row; gap: 4rem; }
+    .about-row.reverse { flex-direction: row-reverse; }
+}
+
+.about-text { flex: 1; }
+.about-image { flex: 1; width: 100%; }
+
+.about-image img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    height: 300px;
+    object-fit: cover;
+    background-color: #555;
+}
+
+.about-text h2 {
+    color: var(--tkd-blue);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+.about-text p {
+    line-height: 1.6;
+    color: #4b5563;
+    font-size: 1rem;
+}
+
+
+/* ==========================================================================
+   7. FORMULARIOS (LOGIN, REGISTRO, FICHA)
+   ========================================================================== */
+/* Truco para forzar al botón de Google a llegar a 520px */
+.google-btn-wrapper {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    /* 520px / 400px = 1.3. Escalamos al 1.3 */
+    transform: scale(1.3); 
+    transform-origin: center;
+    /* Añadimos margen arriba y abajo porque el scale ocupa espacio visual */
+    margin: 10px 0 20px 0; 
+}
+
+   .auth-container { display: flex; min-height: calc(100vh - 160px); }
+.auth-form-side {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 3rem; background: white;
+}
+/* Make forms inside the auth column fill available width so that
+   `.form-group { width:100% }` applies as expected */
+.auth-form-side form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}.auth-image-side {
+    flex: 1; position: relative; background-color: #eee;
+    display: none; /* Se activa en media queries */
+}
+.auth-image-side img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.auth-title { color: var(--tkd-blue); font-size: 2.5rem; margin-bottom: 2rem; text-align: center; }
+
+/* Inputs y Controles */
+ .form-group { width: 100%; max-width: 520px; margin-bottom: 1rem; }
+.form-label { display: block; margin-bottom: 0.5rem; font-weight: 500; text-align: center; }
+.form-input, .form-select, .form-textarea {
+    width: 100%; padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 99px; outline: none; text-align: center;
+    font-size: 1rem;
+}
+.form-textarea { border-radius: 10px; text-align: left; resize: none; }
+.form-input:focus { border-color: var(--tkd-blue); }
+.form-checkbox-group { display: flex; align-items: center; gap: 0.5rem; width: 100%; max-width: 520px; margin-bottom: 1.5rem; font-size: 0.9rem; }
+
+.google-btn {
+    width: 100%; max-width: 520px; display: flex; align-items: center; justify-content: center; gap: 1rem;
+    padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 99px;
+    background: white; font-weight: 500; cursor: pointer; margin-bottom: 1.5rem;
+}
+.form-divider { margin-bottom: 1.5rem; font-size: 0.9rem; color: #666; }
+.form-footer-link { margin-top: 1.5rem; font-size: 0.9rem; }
+.form-footer-link a { font-weight: bold; text-decoration: underline; }
+.error-list { color: #dc2626; font-size: 0.8rem; padding-left: 1rem; margin-bottom: 1rem; text-align: left; width: 100%; max-width: 400px;}
+
+/* Ficha de Estudiante */
+.student-form-container { max-width: 1000px; margin: 3rem auto; padding: 2rem; background: white; }
+.student-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.form-section-title { font-size: 1.25rem; font-weight: bold; margin-bottom: 1rem; text-align: center; color: black; }
+.input-group-student { margin-bottom: 1rem; }
+.input-group-student label { display: block; font-weight: bold; margin-bottom: 0.5rem; font-size: 0.9rem; }
+.input-group-student label span { color: red; }
+.input-student { width: 100%; border: 1px solid var(--border-color); padding: 0.5rem; border-radius: 4px; text-align: left; }
+.flex-row { display: flex; gap: 1rem; }
+.checks-container { max-width: 600px; margin: 2rem auto; font-size: 0.9rem; }
+.check-item { display: flex; gap: 1rem; margin-bottom: 1rem; align-items: flex-start; }
+
+
+/* ==========================================================================
+   8. TARJETAS (PLANES, PROFESORES, CATÁLOGO)
+   ========================================================================== */
+/* CTA Section */
+.cta-section { background-color: var(--tkd-light-blue); padding: 5rem 1rem; text-align: center; color: white; }
+.cta-section h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+.cta-section p { margin-bottom: 2.5rem; font-size: 1.3rem; max-width: 800px; margin-left: auto; margin-right: auto; }
+
+/* Planes */
+.plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 3rem 0; }
+.plan-card {
+    background: white; border-radius: 8px; overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    display: flex; flex-direction: column; position: relative;
+    padding-bottom: 6rem;
+}
+.plan-header { background-color: #0072bc; color: white; padding: 1rem; text-align: center; font-weight: bold; font-size: 1.2rem; }
+.plan-body { padding: 1.5rem; text-align: center; }
+.plan-tag { background-color: #e0f2fe; color: #005696; padding: 0.25rem 1rem; border-radius: 99px; font-weight: bold; font-size: 0.9rem; display: inline-block; margin: 1rem 0 0.5rem; }
+.plan-footer {
+    position: absolute; bottom: 0; left: 0; width: 100%;
+    background-color: #0072bc; padding: 1.5rem 0;
+    text-align: center; color: white;
+}
+.plan-curve {
+    position: absolute; top: -20px; left: 0; width: 100%; height: 30px;
+    background-color: #0072bc; border-radius: 50% 50% 0 0;
+}
+.plan-price { font-size: 3rem; font-weight: bold; display: block; margin-bottom: 0.5rem; }
+
+/* Cards Genéricas (Profes, Catálogo) */
+.grid-3 { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 2rem; 
+    margin: 3rem 0; 
+}
+
+.grid-4 { 
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 2rem; 
+    margin: 3rem 0; 
+}
+
+.card-item { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    text-align: center; 
+}
+
+/* Contenedor de imagen base */
+.card-img-container {
+    width: 100%; 
+    /* background-color: #eee;  <-- ELIMINADO (Esto quit el gris) */
+    background-color: transparent; 
+    overflow: hidden; 
+    border-radius: 4px; 
+    margin-bottom: 1rem;
+    display: flex;       /* Centrar contenido si sobra espacio */
+    align-items: center; 
+    justify-content: center;
+}
+
+/* MODIFICADORES DE FORMA */
+/* Imágenes verticales (Uniforms) - Ratio 3:4 o 2:3 */
+.card-img-container.vertical {
+    aspect-ratio: 3/4; 
+}
+
+/* Imágenes cuadradas (Accesorios) - Ratio 1:1 */
+.card-img-container.square {
+    aspect-ratio: 1/1;
+}
+
+/* Comportamiento de la imagen dentro */
+.card-img-container.contain img { object-fit: contain; }
+.card-img-container img { width: 100%; height: 100%; object-fit: cover; }
+
+.card-title-box { background-color: var(--tkd-yellow); width: 100%; padding: 0.5rem; font-weight: bold; margin-bottom: 1rem; border-radius: 2px; color: black; }
+.card-desc { font-size: 0.9rem; line-height: 1.5; padding: 0 0.5rem; }
+
+/* RESPONSIVE: IMPORTANTE PARA MÓVIL */
+@media (max-width: 768px) {
+    .grid-3, .grid-4 {
+        grid-template-columns: 1fr; /* Una columna en móvil */
+        gap: 2rem;
+    }
+    /* En móvil quizás quieras que las verticales no sean tan altas */
+    .card-img-container.vertical, 
+    .card-img-container.square {
+        width: 70%; /* Reducir tamaño en móvil para que no sean gigantes */
+        margin: 0 auto 1rem auto;
+    }
+}
+
+
+/* ==========================================================================
+   9. OTRAS PÁGINAS (FAQ, UBICACIÓN, CONTACTO)
+   ========================================================================== */
+/* FAQ */
+.faq-container { max-width: 800px; margin: 3rem auto; }
+.faq-item { margin-bottom: 2rem; }
+.faq-question { font-weight: bold; font-size: 1.2rem; margin-bottom: 0.5rem; color: black; }
+.faq-answer { color: var(--text-light); line-height: 1.6; }
+
+/* =========================================
+   UBICACIÓN
+   ========================================= */
+
+.location-title {
+    text-align: center; font-size: 2rem; margin-bottom: 1rem; color: #000;
+}
+
+.location-row { 
+    display: flex !important; 
+    width: 100%;
+    min-height: 400px; /* Altura importante para que se vea bien el mapa */
+    margin-bottom: 2rem; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+}
+
+.location-row.reverse { flex-direction: row-reverse !important; }
+
+.location-text { 
+    background-color: #0072BE !important; 
+    color: white !important; 
+    flex: 1; 
+    padding: 3rem !important; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+}
+
+.location-text h4 { font-size: 1.5rem; margin-bottom: 1.5rem; line-height: 1.3; }
+.location-text p { font-size: 1.1rem; margin-bottom: 0.8rem; line-height: 1.5; }
+.location-text.centered-text { align-items: center; }
+
+/* --- AQUÍ ESTÁ LA MAGIA DEL MAPA --- */
+.location-map { 
+    flex: 1; 
+    background-color: #ddd; 
+    position: relative;
+    /* Importante para que el mapa no se salga */
+    overflow: hidden; 
+}
+
+/* Hacemos que el iframe ocupe todo el espacio disponible */
+.location-map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+/* Por si acaso dejamos la regla de imagen para Almerimar */
+.location-map img { 
+    width: 100%; height: 100%; object-fit: cover; display: block; 
+}
+.location-map.faded { opacity: 0.5; }
+
+/* --- ESTILOS ICONO --- */
+.map-link-container {
+    display: flex;
+    align-items: center;
+    margin-top: 1.5rem;
+    gap: 15px; /* Un poco más de espacio */
+}
+
+.map-icon {
+    width: 60px !important;  /* <--- AUMENTADO (Antes 30px) */
+    height: 60px !important; /* <--- AUMENTADO */
+    object-fit: contain;
+    margin: 0 !important;
+}
+
+.map-link-container a {
+    color: white !important;
+    text-decoration: underline;
+    font-weight: bold;
+    font-size: 1.1rem; /* Un pelín más grande la letra también */
+}
+.map-link-container a:hover { text-decoration: none; opacity: 0.9; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .location-row, .location-row.reverse {
+        flex-direction: column !important;
+        height: auto !important;
+    }
+    .location-text { padding: 2rem !important; }
+    
+    /* En móvil le damos una altura fija al mapa para que no sea diminuto */
+    .location-map { height: 350px; } 
+}
+
+/* Contacto */
+.contact-layout { display: flex; gap: 4rem; padding: 3rem 0; align-items: flex-start; }
+.contact-form { flex: 3; }
+.contact-info { flex: 2; padding-top: 1rem; }
+.social-links { display: flex; flex-direction: column; gap: 1rem; }
+.social-link { display: flex; align-items: center; gap: 1rem; font-size: 1.1rem; color: #333; }
+.social-link:hover { color: var(--tkd-blue); }
+
+
+/* ==========================================================================
+   10. FOOTER
+   ========================================================================== */
+.main-footer { background-color: white; margin-top: auto; padding-top: 3rem; }
+.footer-logo { display: flex; justify-content: center; margin-bottom: 2rem; }
+.footer-logo img { width: 100px; height: 100px; object-fit: contain; }
+.footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; text-align: center; padding-bottom: 3rem; }
+.footer-col h3 { color: var(--tkd-dark); margin-bottom: 1rem; font-size: 1.25rem; }
+.footer-col a { display: block; color: var(--tkd-light-blue); margin-bottom: 0.5rem; font-weight: bold; }
+.footer-bottom { background-color: var(--tkd-dark); color: white; text-align: center; padding: 1.5rem; font-style: italic; }
+
+
+/* ==========================================================================
+   11. MEDIA QUERIES GLOBALES (MÓVIL)
+   ========================================================================== */
+@media (max-width: 768px) {
+    /* Header y Menú */
+    .top-bar-content { flex-direction: column; gap: 1rem; }
+    .nav-container { flex-direction: column; }
+    .mobile-header { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 1rem; width: 100%; }
+    .menu-toggle { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+    .menu-list { flex-direction: column; display: none; width: 100%; }
+    .menu-list.show { display: flex; }
+    .nav-link.active { margin: 0; border-radius: 0; }
+    
+    /* Hero */
+    .hero-section { height: auto; padding: 4rem 0; text-align: center; }
+    .hero-content { display: flex; flex-direction: column; align-items: center; }
+    .hero-text-box { padding-left: 0; }
+    .hero-title { font-size: 2.5rem; }
+    .features-list { text-align: left; }
+    
+    /* Layouts Generales (Info Grid, About, Location) */
+    .info-row, .info-row.reverse, 
+    .location-row, .location-row.reverse,
+    .about-row, .about-row.reverse { 
+        flex-direction: column; height: auto; 
+    }
+
+    .info-image, .info-text, 
+    .location-text, .location-map,
+    .about-image, .about-text { 
+        width: 100%; flex: auto; 
+    }
+    
+    .info-image img, 
+    .location-map { 
+        min-height: 300px; 
+    }
+    
+    /* Formularios */
+    .auth-image-side { display: none; }
+    .student-grid { grid-template-columns: 1fr; }
+    .flex-row { flex-direction: column; gap: 0; }
+    .contact-layout { flex-direction: column; }
+    
+    /* Grids */
+    .plans-grid, .grid-3, .grid-4, .footer-grid { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 769px) {
+    .auth-image-side { display: block; }
+}
+
+/* Estilos de la Ventana Emergente (Popup) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Fondo oscuro transparente */
+    display: none; /* Oculto por defecto */
+    align-items: center;
+    justify-content: center;
+    z-index: 1000; /* Siempre encima de todo */
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: white;
+    padding: 3rem;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    border-top: 10px solid #0072BE;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+/* --- Estilos del Tooltip de Información --- */
+.custom-tooltip {
+    position: relative;
+    display: inline-block;
+    cursor: help;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+/* El texto oculto (la cajita negra) */
+.custom-tooltip .tooltip-text {
+    visibility: hidden;
+    width: 280px; /* Ancho suficiente para que el texto quepa bien */
+    background-color: #333; /* Fondo oscuro */
+    color: #fff; /* Texto blanco */
+    text-align: left; /* Alineación lectura */
+    border-radius: 6px;
+    padding: 10px 12px;
+    
+    /* Posicionamiento */
+    position: absolute;
+    z-index: 100;
+    bottom: 135%; /* Que aparezca encima del icono */
+    left: 50%;
+    margin-left: -140px; /* Centramos la caja (mitad del ancho) */
+    
+    /* Estilo de fuente */
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.4;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    
+    /* Efecto suave */
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+/* El triangulito de abajo */
+.custom-tooltip .tooltip-text::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #333 transparent transparent transparent;
+}
+
+/* Mostrar al pasar el ratón */
+.custom-tooltip:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+/* =========================================
+   ESTILOS DEL MODAL (SIMULACIÓN SMS)
+   ========================================= */
+
+/* Fondo oscuro que cubre toda la pantalla */
+.modal-overlay {
+    display: none; /* Oculto por JS inicialmente */
+    position: fixed; 
+    z-index: 2000; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0,0,0,0.6); 
+    backdrop-filter: blur(5px); /* Efecto borroso de fondo */
+}
+
+/* La cajita blanca del mensaje */
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto; 
+    padding: 30px;
+    border: 1px solid #888;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    font-family: 'Roboto', sans-serif;
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Icono del móvil */
+.sms-icon {
+    font-size: 3rem; 
+    margin-bottom: 10px;
+}
+
+.sms-title {
+    margin-top: 0;
+    color: #333;
+}
+
+/* El número del código grande */
+.sms-code-display {
+    font-size: 2.5rem;
+    letter-spacing: 10px;
+    color: var(--tkd-blue, #007bff); /* Usa tu variable de azul si la tienes, si no el hex */
+    font-weight: 900;
+    margin: 20px 0;
+    background: #f0f8ff;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px dashed var(--tkd-blue, #007bff);
+}
+
+/* Botón de cerrar */
+.close-modal-btn {
+    background-color: #333;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.close-modal-btn:hover {
+    background-color: #555;
+}
+
+/* Animación suave de entrada */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.plans-grid {
+text-align: center;
+padding: 1rem;
+font-weight: 800;
+font-size: 1.1rem;
+}
+
+
+.card-body {
+padding: 1.5rem;
+text-align: center;
+flex-grow: 1;
+}
+
+
+.section-title {
+font-size: 1.2rem;
+font-weight: 700;
+margin-bottom: 1rem;
+}
+
+
+.badge {
+display: inline-block;
+border: 2px solid #6aaeff;
+border-radius: 20px;
+padding: 0.2rem 1rem;
+font-size: 0.9rem;
+color: #005fa3;
+margin: 0.5rem 0;
+}
+
+
+.info-text {
+font-size: 0.9rem;
+margin-bottom: 1rem;
+}
+
+
+.card-footer {
+background: #0076c8;
+padding: 2.5rem 1rem 1.5rem;
+text-align: center;
+position: relative;
+}
+
+
+.price-circle {
+position: absolute;
+top: -40px;
+left: 50%;
+transform: translateX(-50%);
+background: #0076c8;
+width: 120px;
+height: 120px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+color: #fff;
+font-size: 2.5rem;
+font-weight: 900;
+}
+
+
+.select-button {
+display: inline-block;
+margin-top: 3rem;
+background: #ffd500;
+color: #000;
+padding: 0.7rem 2.5rem;
+border-radius: 50px;
+font-weight: 800;
+text-decoration: none;
+transition: transform 0.2s, box-shadow 0.2s;
+}
+
+
+.select-button:hover {
+transform: translateY(-2px);
+box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}

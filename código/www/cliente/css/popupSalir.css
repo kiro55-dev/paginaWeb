@@ -1,0 +1,79 @@
+
+.boton-cancelar {
+    background-color: #FBCC00; /* Amarillo */
+    color: black;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+        box-shadow: 10px;
+
+}
+.boton-cancelar:hover {
+    background-color: #e0b000; /* Un tono más oscuro al pasar el ratón */
+}
+
+/* Estilo del botón Eliminar (naranja/rojo) */
+.boton-salir {
+    background-color: #FF5733; /* Naranja rojizo */
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 0px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    box-shadow: 10px;
+}
+.boton-salir:hover {
+    background-color: #c70039; /* Un tono más oscuro al pasar el ratón */
+}
+
+.modal {
+    display: none; /* Asegura que esté oculto por defecto */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-contenido {
+    background-color: white;
+    padding: 30px; /* Más padding para el diseño */
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    width: 90%; /* Un poco más ancho para móviles */
+    max-width: 600px; /* Ancho máximo para pantallas grandes */
+    position: relative;
+    text-align: center; /* Centrar todo el texto por defecto */
+    border: 3px solid red; /* Borde rojo alrededor */
+    box-sizing: border-box; /* Asegura que el padding y borde se incluyan en el width */
+}
+
+/* Ícono de Advertencia */
+.icono-advertencia {
+    color: red; /* Color rojo del ícono */
+    font-size: 4rem; /* Tamaño grande del ícono */
+    margin-bottom: 20px;
+}
+.icono-advertencia .fas {
+    /* Asegura que el ícono esté centrado si el div padre no lo centra directamente */
+    display: block;
+    margin: 0 auto;
+}
+
+.modal-acciones {
+    display: flex;
+    justify-content: center; /* Centra los botones */
+    gap: 40%; /* Espacio entre los botones */
+    margin-top: 30px;
+}

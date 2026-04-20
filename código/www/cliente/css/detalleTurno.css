@@ -1,0 +1,344 @@
+:root {
+    --primary-blue: #1976d2; /* Azul principal */
+    --header-blue: #023E7D;
+    --border-color: #000;
+    --pulse-yellow: #FFD700;
+    --text-dark: #000;
+    --bg-light: #fff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #fff;
+    padding: 20px;
+}
+
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header Horario */
+.page-header {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.page-header h1 {
+    display: inline-block;
+    border: 2px solid var(--header-blue);
+    padding: 5px 40px;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    color: #000;
+    background: #fff;
+    z-index: 2;
+    position: relative;
+}
+
+.page-header::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--header-blue);
+    z-index: 1;
+}
+
+/* Layout Grid */
+.content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Izquierda más ancha */
+    column-gap : 40px;
+}
+
+@media (max-width: 900px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- TABLA HORARIO --- */
+/* --- TABLA HORARIO --- */
+.schedule-container {
+    margin-bottom: 25px;
+}
+
+.schedule-table {
+    width: 100%;
+    /* CAMBIO IMPORTANTE: Para redondear celdas individuales, necesitamos separate */
+    border-collapse: separate; 
+    border-spacing: 0; /* Unimos las celdas para que no haya espacios reales */
+    border-radius: 8px; /* Redondeo general de la tabla */
+    /* overflow: hidden; <- Lo quitamos para que no recorte nuestras esquinas personalizadas */
+}
+
+/* Estilos generales de la cabecera (L, M, X...) */
+.schedule-table th {
+    background-color: var(--primary-blue);
+    color: white;
+    padding: 15px;
+    font-size: 1.2rem;
+    width: 16%;
+    /* Borde blanco separador a la derecha */
+    border-right: 1px solid white;
+    /* Borde inferior para cerrar la cabecera */
+    border-bottom: 1px solid #023E7D;
+}
+
+/* El último día (Viernes) no necesita línea blanca a la derecha */
+.schedule-table th:last-child {
+    border-right: none; 
+    /* Opcional: redondear la esquina superior derecha del viernes */
+    border-top-right-radius: 8px; 
+}
+
+/* --- LA CELDA VACÍA (Esquina superior izquierda) --- */
+.schedule-table th.time-col {
+    width: 20%;
+    background: transparent; /* Fondo transparente (el hueco) */
+    box-shadow: none;
+    border: none; /* Sin bordes */
+}
+
+/* Seleccionamos el segundo TH (el primero es el hueco, el segundo es L) */
+.schedule-table thead th:nth-child(2) {
+    border-top-left-radius: 8px; /* Aquí está la curva que pides */
+}
+
+/* Seleccionamos la primera celda de la primera fila del cuerpo */
+.schedule-table tbody tr:first-child td:first-child {
+    border-top-left-radius: 8px; /* Aquí está la otra curva que pides */
+}
+
+
+/* Estilos de las celdas del cuerpo */
+.schedule-table td {
+    border-bottom: 1px solid #1976d2;
+    border-right: 1px solid #1976d2; /* Ajuste de bordes por usar border-collapse: separate */
+    height: 60px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.schedule-table td:last-child {
+    border-bottom-right-radius: 8px;
+}
+
+/* Borde izquierdo para la primera columna (horas) y borde superior para la primera fila */
+/* Esto es necesario porque al quitar 'collapse', hay que definir bordes externos manualmente si se quieren */
+.schedule-table td:first-child {
+    border-left: 1px solid #023E7D;
+}
+.schedule-table tbody tr:first-child td {
+    border-top: 1px solid #023E7D;
+}
+
+
+/* Estilos específicos de la columna de horas (Azul) */
+.schedule-table td.time-cell {
+    background-color: var(--primary-blue);
+    color: white;
+    font-weight: bold;
+    border-color: var(--primary-blue); 
+    border-right: 1px solid white; /* Línea separadora vertical */
+    border-bottom: 1px solid white; /* Línea separadora horizontal */
+}
+
+/* Ajuste final para la última hora (esquina inferior izquierda) */
+.schedule-table tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 8px;
+}
+
+.pulse-icon {
+    width: 50px;
+    height: 30px;
+    display: block;
+    margin: 0 auto;
+}
+.pulse-path {
+    stroke: var(--pulse-yellow);
+    stroke-width: 3;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* --- CARDS GENERALES --- */
+.card {
+    border: 1px solid #aaa;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    background: white;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.card-header {
+    background-color: var(--primary-blue);
+    color: white;
+    padding: 3px 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    align-items: center;
+}
+.icono {
+    max-width: 18px;
+    max-height: 18px;
+    transform: translateY(1px);
+    margin-right: 10px;
+}
+
+/* Card Exámenes */
+.blue-card .card-header i {
+    margin-right: 10px;
+}
+.centered-text {
+    padding: 15px;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+/* Card Eventos */
+.events-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+.events-col {
+    padding: 0;
+}
+.border-left {
+    border-left: 1px solid #ccc;
+}
+.sub-header {
+    text-align: center;
+    font-weight: bold;
+    padding: 8px;
+    border-bottom: 1px solid #ccc;
+    font-size: 0.9rem;
+}
+.events-list {
+    padding: 15px;
+    font-size: 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 80px;
+}
+.event-item {
+    line-height: 1.4;
+}
+
+/* --- COLUMNA DERECHA --- */
+.side-card .card-header {
+    background-color: var(--primary-blue);
+    text-align: center;
+    padding: 15px;
+}
+
+/* Profesores */
+.list-body {
+    padding: 0;
+}
+.profesor-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #aaa;
+}
+.profesor-item:last-child {
+    border-bottom: none;
+}
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    color: #aaa;
+    font-size: 1.5rem;
+}
+
+.profeicono{
+    width: 100px;
+}
+.prof-info h4 {
+    font-size: 1rem;
+    margin-bottom: 2px;
+}
+.prof-info a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+.prof-info a:hover { text-decoration: underline; }
+
+/* Pagar Turno */
+.action-body {
+    padding: 5px;
+    text-align: center;
+}
+.link-renew {
+    font-size: 1.5rem;
+    color: var(--primary-blue);
+    text-decoration: underline;
+    display: block;
+    margin-bottom: 10px;
+}
+.link-cancel {
+    font-size: 0.9rem;
+    color: #d9534f;
+    text-decoration: underline;
+    display: block;
+    margin-top: 10px;
+}
+
+/* Logro */
+.achievement-card {
+    border: 1px solid #777;
+    border-radius: 10px;
+}
+.achievement-content {
+    padding: 15px;
+    display: flex;
+    align-items: center;
+}
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 15px;
+}
+.dot.green { background-color: #32CD32; }
+.achievement-text {
+    display: flex;
+    flex-direction: column;
+}
+.small-link {
+    font-size: 0.8rem;
+    color: #999;
+    text-decoration: underline;
+    margin-top: 2px;
+}
+
+.right-column {
+    margin-top: 69px;
+}
+
+@media (max-width: 900px) {
+    .right-column {
+    margin-top: 0px;
+}
+}

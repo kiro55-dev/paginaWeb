@@ -1,0 +1,150 @@
+.mis-eventos {
+    display: flex;
+    flex-direction: column;
+    width: 350px;
+    border: 1px solid #023E7D;
+    border-radius: 10px;
+}
+
+.cabecera {
+    display: flex;
+    width: 100%;
+    background-color: #1976d2;
+    justify-content: center; /* centra horizontalmente */
+    align-items: center;     /* centra verticalmente */
+    margin: 0 auto;
+    color: #fff;
+    font-weight: bold;
+    padding: 10px 0 10px 0;
+    border-top-left-radius: 8.5px;
+    border-top-right-radius: 8.5px;
+    border-bottom: 1px solid #023E7D;
+}
+
+.texto-cabecera {
+    font-size: 2rem;
+}
+
+.evento-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    margin-left: 3px;
+    margin-right: 3px;
+    gap: 10px;
+}
+
+.eventos {
+    display: flex;
+    flex-direction: column;
+    float: left;
+    width: 65%;
+    max-width: 1000;
+    border: 1px solid #023E7D;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    margin-right: 30px;
+}
+
+.cta-button {
+    display: flex;
+    margin: 0 auto;
+    background-color: #FBCC00;
+    color: var(--dark-text);
+    padding: 5px 20px;
+    border-radius: 30px;
+    font-family: 'Istok Web', sans-serif;
+    font-size: 1rem;
+    text-decoration: none;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: none;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsividad: En móviles, poner la imagen debajo del texto */
+@media (max-width: 1100px) {
+    .evento-card {
+        flex-direction: column; /* Cambia a columna vertical */
+    }
+    
+    .evento-card > div:last-child {
+        /* La columna derecha (imagen) ahora ocupa el 100% */
+        width: 100% !important; 
+        margin-top: 20px;
+    }
+    
+    .evento-card img {
+        height: auto !important; /* Altura automática en móvil */
+        max-height: 250px;
+    }
+    .eventos {
+        width: 100%;
+    }
+}
+/* --- Contenedor de la tarjeta --- */
+.evento-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* Alineación superior */
+    gap: 30px; /* Espacio entre texto e imagen */
+    padding: 25px 0;
+}
+
+/* Línea separadora: Se aplica a todas las tarjetas EXCEPTO la última */
+.evento-card:not(:last-child) {
+    border-bottom: 2px solid #1976d2;
+}
+
+/* --- Columna Izquierda (Texto) --- */
+.evento-info {
+    flex: 1; /* Ocupa todo el espacio disponible */
+    margin-left: 20px;
+}
+
+.evento-titulo {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.5em; /* Título grande */
+    color: #333;
+}
+
+.evento-descripcion {
+    font-style: italic;
+    color: #555;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.evento-datos {
+    font-size: 0.95em;
+    line-height: 1.8; /* Espaciado entre líneas de datos */
+    color: #444;
+}
+
+.dato-label {
+    font-weight: bold; /* "Lugar:", "Fecha:", etc. */
+    color: #000;
+}
+
+/* --- Columna Derecha (Imagen y Botón) --- */
+.evento-media {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 300px; /* Ancho fijo grande solicitado */
+    flex-shrink: 0; /* Evita que se encoja */
+}
+
+.evento-imagen {
+    width: 100%;
+    height: 200px; /* Altura fija solicitada */
+    object-fit: cover; /* Recorta la imagen bien */
+    border-radius: 8px;
+    margin-bottom: 15px; /* Espacio entre imagen y botón */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}

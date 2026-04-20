@@ -1,0 +1,310 @@
+main {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0%;
+}
+
+/* Estilos básicos para replicar el formato de la imagen */
+.pago-pendiente {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 2px solid black; /* Borde del recuadro */
+    padding: 10px;
+    margin-bottom: 8px; /* Espacio entre recuadros */
+    width: 80%; /* Ancho de ejemplo (IMPORTANTE: Esto debe ser menor que el contenedor para que el centrado se note) */
+    max-width: 1400px;
+    font-family: sans-serif;
+    font-size: 18px;
+}
+
+.pago-info {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.separador {
+    /* Simula la línea del guion medio */
+    margin: 0 5px;
+    font-weight: bold;
+}
+
+.precio-circulo {
+    display: flex;
+    align-items: center;
+}
+
+.precio-circulo span {
+    margin-right: 10px;
+}
+
+/* NUEVO: Estilos específicos para el checkbox para que sea más visible */
+.marcar-pago {
+    width: 25px; /* Aumenta el tamaño del checkbox */
+    height: 25px;
+    cursor: pointer;
+}
+
+#right-sidebar {
+
+    /* Define el ancho de la barra */
+    width: 100%;
+    max-width: 300px;
+    padding: 16px;
+    overflow-y: auto;
+    
+    /* PROPIEDADES A MODIFICAR/AÑADIR: */
+    
+    /* 1. Fondo de la barra (ej. un azul muy claro para diferenciar) */
+    background-color: #1976d2; /* Un azul claro (#e3f2fd) */
+    
+    /* 2. Color del texto dentro de la barra */
+    color: white; /* El azul fuerte que especificaste */
+    position: relative;
+}
+
+/* 
+RESUMEN PAGOS 
+
+*/
+/* ================================================= */
+/* ESTILOS DEL WIDGET DE RESUMEN DE PAGO (Nuevo)    */
+/* ================================================= */
+/* NUEVO: Título simple (opcional, si lo quieres diferenciar un poco) */
+.resumen-title-simple {
+    color: white; /* Hereda del padre */
+    padding: 10px 0;
+    margin-top: 20px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+
+#resumen-detalles {
+    padding: 10px 0; /* Espacio superior e inferior */
+    /* La línea divisoria se maneja ahora en JS para que solo aparezca si hay ítems */
+    min-height: 40px; 
+    border-bottom: 2px solid rgba(255, 255, 255, 0.7); /* Línea separadora */
+
+}
+
+.resumen-vacio {
+    font-style: italic;
+    color: rgba(255,255,255, 0.7); /* Blanco semitransparente sobre azul */
+    text-align: center;
+    font-size: 0.9em;
+}
+
+.resumen-fila {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    font-size: 0.95em;
+    color: white; /* Blanco para texto normal */
+}
+
+.resumen-fila.otro-cargo {
+    /* Estilo para la línea de 'otros cargos' */
+    border-top: 1px solid rgba(255, 255, 255, 0.3); /* Línea blanca semitransparente */
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.8);
+    padding: 10px 0;
+}
+
+.resumen-total-linea {
+    /* Fondo para la línea total, lo hacemos un poco más oscuro si el fondo de la sidebar es azul */
+    padding: 10px 5px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1em;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+/* Botón de Enviar */
+.submit-container {
+    display: flex;
+    justify-content: center; /* Centrado */
+    flex-direction: column; /* Apilar los recuadros verticalmente */
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    justify-content: center;
+    width: 80%;
+    margin-bottom: 2rem; /* Evita desplazarlo */
+}
+
+.textoPago {
+    text-align: center;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: #FBCC00;
+    color: black;
+    padding: 15px 80px;
+    border-radius: 30px;
+    font-family: 'Istok Web', sans-serif;
+    font-size: 36px;
+    text-decoration: none;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Estilos para la barra de resumen */
+.barra-resumen {
+    /* ... (Propiedades existentes sin cambios) ... */
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16rem; 
+    height: 30px;
+    background-color: #023E7D; /* Azul oscuro */
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 0 20px;
+    margin-bottom: 20px;
+    margin-top: 1rem;
+
+    
+    /* 🚀 SOLUCIÓN CLAVE: Empuja el elemento completamente a la derecha */
+    margin-left: auto; 
+    margin-right: 10%;
+    
+    /* ... (Propiedades existentes sin cambios) ... */
+    position: relative; 
+    clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 50%, calc(100% - 30px) 100%, 0 100%, 30px 50%);
+}
+ /* hidden md:flex items-center justify-center */
+
+.barra-resumen .separador-barra {
+    margin: 0 5px;
+    font-weight: 300;
+}
+
+/* Opcional: Estilo para ocultar en móviles pequeños si es muy grande */
+.barra-resumen.hidden {
+    display: none; 
+}
+
+
+
+/* Media query para móviles y tablets pequeñas */
+@media (max-width: 930px) {
+    
+    /* 1. Cambiamos la dirección del contenedor principal */
+    .main-layout {
+        display: flex;
+        flex-direction: column; /* Elementos uno debajo del otro */
+    }
+
+    /* 3. Arreglamos la barra lateral derecha (ahora estará abajo) */
+    aside#right-sidebar {
+        width: auto;      /* Que ocupe todo el ancho de la pantalla */
+        max-width: none;  /* Quitamos el límite de 300px */
+        position: relative; /* Evita que flote de forma extraña */
+        box-sizing: border-box;
+        margin-top: 20px;
+        /* Opcional: Centrar texto en móvil */
+        text-align: center; 
+        margin-left: 280px;
+    }
+    
+    /* Ajuste para que el botón de pagar se vea bien abajo */
+    .submit-container {
+        position: static; /* Ya no absoluto, para que fluya con el contenido */
+        transform: none;  /* Quitamos el centrado antiguo */
+        width: 100%;
+        margin-top: 20px;
+    }
+    /* 1. Contenedor de la tarjeta */
+    .pago-pendiente {
+        width: 95%; /* Ocupa todo el espacio disponible */
+        box-sizing: border-box; /* IMPORTANTE: Para que el padding no rompa el ancho */
+        
+        /* Cambiamos a columna para que el nombre quede arriba y el precio abajo */
+        flex-direction: column; 
+        align-items: flex-start; /* Todo alineado a la izquierda */
+        gap: 10px; /* Espacio entre nombre y precio */
+        
+        /* Ajuste de fuente para móvil */
+        font-size: 16px; 
+    }
+
+    /* 2. Parte superior: Nombre y Arte */
+    .pago-info {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap; /* Si el nombre es muy largo, que baje */
+    }
+
+    /* 3. Parte inferior: Precio y Checkbox */
+    .precio-circulo {
+        width: 100%;
+        display: flex;
+        justify-content: space-between; /* Precio a la izq, Checkbox a la derecha */
+        align-items: center;
+        border-top: 1px solid #ccc; /* Una línea fina para separar */
+        padding-top: 5px;
+        margin-top: 5px;
+    }
+
+    /* Hacemos el checkbox más grande para el dedo */
+    .marcar-pago {
+        width: 30px;
+        height: 30px;
+    }
+
+    .barra-resumen {
+    
+    margin-right: 2.5%;
+    }
+}
+
+@media (max-width: 768px) {
+    aside#right-sidebar {
+        margin-left: 0; /* Quitamos el margen porque la barra izq ya no molesta */
+        width: 100%;    /* Aquí sí podemos volver a usar 100% si queremos */
+    }
+}
+
+.contenedor {
+    display: flex; /* Habilitar flexbox en el contenedor */
+    flex-direction: column; /* Apilar los recuadros verticalmente */
+    align-items: center; /* Centrar horizontalmente los elementos hijos (los recuadros) */
+    /* Opcional: Dale un ancho al contenedor si no lo tiene, o si está al 100% no es necesario */
+    /* width: 100%; */
+    margin: 0 auto 0 0;
+    gap: 1rem;
+}
+
+#pagos-container {
+    margin-top: 3rem;
+}
+
+
+
+/* 2. Usamos :has() para detectar si el input de adentro está checked */
+.pago-pendiente:has(input:checked) {
+    background-color: #dbeafe; /* Un azul muy claro (acorde a tu paleta) */
+    border: 2px solid #023E7D; /* Borde azul oscuro del tema */
+    color: #023E7D; /* Opcional: Cambiar el color del texto a azul oscuro */
+}
+
+input[type="checkbox"]:checked {
+  accent-color: #023E7D; /* color al marcar */
+}
+input[type="checkbox"]{
+  border-radius: 6px;      /* hace las esquinas redondeadas */
+}

@@ -1,0 +1,222 @@
+/* Aseguramos que el main controle el desbordamiento */
+main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    flex: 1;
+    width: 100%; /* Asegura que tome el ancho disponible */
+    overflow-x: hidden; /* Evita que salga scroll horizontal en el main */
+}
+
+.separador {
+    display: flex;
+    /* Quitamos height fijo y ponemos min-height para que crezca si es necesario */
+    min-height: 5rem; 
+    height: auto; 
+    
+    background-color: #023E7D;
+    width: 100%;
+    
+    align-items: center;
+    justify-content: center;
+    
+    /* Fuente un poco más pequeña por defecto para evitar problemas */
+    font-size: 1.5rem; 
+    font-weight: bold;
+    color: white;
+    
+    /* IMPORTANTE: Padding y Box Sizing para que no se salga */
+    padding: 10px;
+    box-sizing: border-box; 
+    
+    /* Permite que el contenido baje de línea si es muy pequeño el móvil */
+    flex-wrap: wrap; 
+}
+
+.margen {
+    display: flex;
+    margin: 0 10px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap; /* Permite que los elementos se acomoden */
+    gap: 10px; /* Espacio entre flechas y textos */
+    text-align: center;
+    width: 100%;
+}
+
+.numero-paso {
+    /* Forma y color */
+    background-color: #91BAE6; /* Azul claro similar a la imagen */
+    border: 3px solid #0072BE; /* Borde azul oscuro */
+    color: white; /* Color del texto (el número) */
+    
+    /* Dimensiones (ajusta a tu gusto) */
+    width: 4rem; /* Por ejemplo, 3rem de ancho */
+    height: 4rem; /* Debe ser igual al ancho para ser un círculo */
+    aspect-ratio: 1 / 1;
+    border-radius: 50%; /* Esto crea la forma circular */
+    
+    /* Centrado y Fuente */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem; /* Ajusta el tamaño del número */
+    font-weight: bold;
+    font-family: "Jua", sans-serif;
+
+}
+
+/*
+ * Archivo: styles.css (o el que uses para tu CSS personalizado)
+ */
+
+.paso-flecha {
+    width: 100px;           /* largo total de la flecha */
+  height: 4px;            /* grosor de la línea */
+  background: white;
+  position: relative;
+    border-radius: 3px;
+
+}
+
+.paso-flecha::after {
+  content: "";
+  position: absolute;
+  right: 0px;           /* separación para que no corte el trazo */
+  top: -9.5px;              /* centra la cabeza respecto a la línea */
+  width: 20px;
+  height: 20px;
+  border-right: 4px solid white;
+  border-bottom: 4px solid white;
+  transform: rotate(-45deg);
+  border-radius: 3px;
+
+}
+
+.paso {
+    display: flex;
+    text-align: center;
+    align-items: center;
+    margin: 0 auto;
+    margin-top: 20px;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #023E7D;
+}
+
+/* Estilos para el contenedor principal */
+.formulario {
+    max-width: 900px; /* Ajusta este valor según el ancho deseado */
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff; /* Fondo blanco si lo necesitas */
+}
+
+/* Estilos para las filas del formulario */
+.form-row {
+    display: flex;
+    gap: 20px; /* Espacio entre los grupos de la misma fila */
+    margin-bottom: 20px;
+}
+
+/* Estilos base para cada grupo de formulario (etiqueta + campo) */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1; /* Ocupa el mismo espacio que sus hermanos en la fila */
+}
+
+/* Para los campos que ocupan la mitad de la fila (como Email y Teléfono) */
+.form-group.large-group {
+    flex: 1; /* Ambos ocuparán el 50% de la fila */
+}
+
+/* Estilos para las etiquetas */
+.form-group label {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+/* Estilos para los campos de texto/input */
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    width: 100%; /* Asegura que ocupen todo el ancho de su contenedor */
+    box-sizing: border-box; /* Incluye padding y borde en el ancho/alto total */
+    height: 40px; /* Altura uniforme para todos los campos */
+}
+
+/* Ajuste específico para el select, aunque ya se ve similar */
+.form-group select {
+    appearance: none; /* Quitar el estilo nativo del select en algunos navegadores */
+    background: white url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 5"><path fill="%23333" d="M0 0l5 5 5-5z"/></svg>') no-repeat right 10px center;
+    background-size: 4px 5px;
+    padding-right: 30px; /* Espacio para el ícono de la flecha */
+    padding-bottom: 5px;
+}
+
+/* Estilo para el placeholder (texto dentro del campo) */
+.form-group input::placeholder,
+.form-group select option[disabled] {
+    color: #999;
+}
+
+/* Ajustes para la fila de tres elementos (País, Localidad, Código Postal) */
+.form-row:nth-child(3) .form-group:nth-child(1) {
+    /* País/Región: 25% */
+    flex: 1; 
+}
+.form-row:nth-child(3) .form-group:nth-child(2) {
+    /* Localidad: 50% */
+    flex: 2; 
+}
+.form-row:nth-child(3) .form-group:nth-child(3) {
+    /* Código postal: 25% */
+    flex: 1; 
+}
+/* Media Query para hacer el formulario más responsivo en pantallas pequeñas */
+@media (max-width: 600px) {
+    .form-row {
+        flex-direction: column; /* Apila los campos verticalmente */
+        gap: 0;
+    }
+    .form-group {
+        margin-bottom: 15px;
+    }
+}
+
+.cta-button {
+    display: flex;
+    margin: 0 auto;
+    background-color: #FBCC00;
+    color: var(--dark-text);
+    padding: 5px 20px;
+    border-radius: 30px;
+    font-family: 'Istok Web', sans-serif;
+    font-size: 1rem;
+    text-decoration: none;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: none;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 1330px) {
+
+    .paso-flecha {
+        /* Aseguramos que la flecha no sea gigante */
+        width: 10%;
+    }
+
+
+}

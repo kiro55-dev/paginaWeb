@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Taekwon-Do Roquetas - Añadir Perfil</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- TUS ESTILOS -->
+    <link rel="stylesheet" href="../css/cabecera.css">
+    <link rel="stylesheet" href="../css/procesoDePagoDos.css">
+    <link rel="stylesheet" href="../css/popupSalir.css">
+    <script src="https://js.stripe.com/v3/"></script>
+
+
+</head>
+<body>
+
+    <input type="checkbox" id="menu-toggle">
+
+    <div class="app-container">
+        
+        <!-- HEADER -->
+        <header class="site-header">
+            <div class="mobile-menu-btn">
+                <label for="menu-toggle"><i class="fas fa-bars"></i></label>
+            </div>
+            <div class="brand-container">
+                <img src="../imagenes/logotipoClub.png" alt="logo" class="logotipo">
+                <h1 class="brand-name">Club Taekwon-Do <br> Roquetas</h1>
+            </div>
+            <div class="title-container">
+                <h1 class="page-title">Proceso de pago</h1>
+            </div>
+            <div class="header-actions"></div>
+        </header>
+
+        <!-- LAYOUT -->
+        <div class="main-layout"> 
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <div class="user-profile">
+                        <img src="../imagenes/login.svg" alt="login">
+                        <span class="correo-usuario">usuario@ejemplo.com</span>
+                    </div>
+
+                    <ul class="nav-list">
+                        <li>
+                            <a href="turno.html" class="nav-link">
+                            <img src="../imagenes/Home.svg" alt="inicio"><span>Turnos</span></a>
+                        </li>
+
+                        <li>
+                            <a href="evento.html" class="nav-link">
+                            <img src="../imagenes/Calendar.svg" alt="calendario"><span>Eventos</span></a>
+                        </li>
+                        <li>
+                            <a href="ranking.html" class="nav-link">
+                            <img src="../imagenes/stars.svg" alt="Ranking"><span>Ranking</span></a>
+                        </li>
+                        <li>
+                            <a href="temario.html" class="nav-link">
+                            <img src="../imagenes/Book open.svg" alt="Temario"><span>Temario y contenidos</span></a>
+                        </li>
+                        <li>
+                            <a href="suscripcion.html" class="nav-link active">
+                                <!-- Contenedor para posicionar el badge sobre el icono -->
+                                <img src="../imagenes/comprar.svg" alt="Suscripciones">
+                                <span id="notif-badge" class="notification-badge" style="display: none;">0</span>
+                                <span>Suscripciones</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="perfiles.html" class="nav-link">
+                            <img src="../imagenes/Users.svg" alt="perfiles"><span>Perfil/Perfiles</span></a>
+                        </li>
+                        <li>
+                            <a href="añadirPerfil.html" class="nav-link">
+                            <img src="../imagenes/User plus.svg" alt="perfil"><span>Añadir perfil</span></a>
+                        </li>
+                        <li>
+                            <a href="config.html" class="nav-link">
+                            <img src="../imagenes/config.svg" alt="Configuración"><span>Configuración</span></a>
+                        </li>
+                        <li>
+                            <a href="cerrarSesion.html" class="nav-link">
+                            <img src="../imagenes/exit.svg" alt="salir"><span>Cerrar sesión</span></a>
+                        </li>
+                    </ul>
+                </nav> 
+                <div class="sidebar-footer legal">
+                    <a href="#">Privacidad</a><br><a href="#">Condiciones</a><br><a href="#">Accesibilidad</a>
+                </div>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <!-- Agregamos la clase "main-with-padding" para dar espacio -->
+            <main class = "main-content">
+                <div class="separador">
+                    <div class="margen">
+                        <span class="numero-paso">1</span>
+                        <span>&nbsp;Facturación</span>
+                        <span class="paso-flecha">
+                        </span>
+                        <span class="numero-paso">2</span>
+                        <span>&nbsp;Pago</span>
+                        <span class="paso-flecha">
+                        </span>
+                        <span class="numero-paso">3</span>
+                        <span>&nbsp;Resumen</span>
+                    </div>
+                </div>
+                <div class="paso" id="titulo-paso-actual">
+                    <span class="numero-paso">2</span>
+                    <span>&nbsp;Pago</span>
+                </div>
+                
+                <!-- PASO 2: DATOS DE TARJETA STRIPE -->
+                <div id="step-payment" class="formulario">
+                    <h3>Tarjeta de Crédito / Débito</h3>
+                    
+                    <!-- Stripe inyectará aquí todo: Tarjeta, Fecha, CVC, Código Postal y Titular -->
+                    <form id="payment-form">
+                        <div id="payment-element">
+                            <!-- Cargando formulario... -->
+                        </div>
+                        
+                        <!-- Mensaje de error de Stripe -->
+                        <div id="payment-message" class="hidden" style="color: red; margin-top: 10px;"></div>
+                    </form>
+                </div>
+
+                <!-- AÑADIDO ID: step-2-terms -->
+                <div id="step-2-terms" class="form-row formulario-accion">
+                    <div class="terminos">
+                        <!-- AÑADIDO ID: check-terminos-paso2 -->
+                        <input type="checkbox" id="check-terminos-paso2" required class="checkbox">
+                        <label for="check-terminos-paso2">He leído y estoy de acuerdo con los términos y condiciones de la web *</label>
+                    </div>
+                </div>
+
+                <!-- AÑADIDO ID: step-2-buttons -->
+                <div id="step-2-buttons" class="botones">
+                    <a href="procesoDePagoUno.html" class="cta-button">
+                            Atrás
+                    </a>
+                    <button type="button" id="btn-ir-resumen" class="cta-button">
+                            Siguiente
+                    </button>
+                </div>
+
+
+                <!-- PASO 3: RESUMEN Y CONFIRMACIÓN -->
+                <div id="step-summary" class="resumen" style="display: none;">
+                    <div class="resumen">
+                        <div class="resumen-box">
+                            <!-- SECCIÓN 1: La lista de items -->
+                            <div id="lista-items" class="contenido-lista">
+	                        	<!-- JS lo rellenará -->
+                            </div>
+
+                            <!-- SECCIÓN 2: El total (con borde superior) -->
+                            <div class="footer-total">
+                                <span class="texto-total">Total:</span>
+                                <span id="display-total" class="precio-total">0€</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <img src="../imagenes/candado.svg" alt="candado" class="candado">
+                    <p class="seguro">Tu pago es 100% seguro y protegido. Usamos cifrado para proteger tus 
+                        datos y solo trabajamos con pasarelas de pago verificadas.</p>
+
+                    <div class="botones2">
+                        <button type="button" id="btn-volver-tarjeta" class="cta-button">
+                            Atrás
+                        </button>
+                        <!-- Botón de pagar -->
+                        <button type="button" id="btn-confirmar-pago" class="cta-button">
+                            Pagar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Campos ocultos Redsys -->
+                <input type="hidden" id="token"></input>
+                <input type="hidden" id="errorCode"></input>
+
+
+                <!-- Popup -->
+                 <div id="miModal" class="modal">
+                    <div class="modal-contenido">
+                        <div class="icono-advertencia">
+                            <img src="../imagenes/warning.svg">
+                        </div>                            
+                        <p>¿Estás seguro de que quieres interrumpir el proceso actual y salir?</p>
+
+                        <div class="modal-acciones">
+                            <button id="cancelarBtn" class="boton-cancelar">Cancelar</button>
+                            <button id="eliminarBtn" class="boton-salir">Salir</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script src ="../js/barraLateral.js"></script>
+    <script src = "../js/leerCuenta.js"></script>
+
+    <!-- Librería para encriptar (Solo necesaria si generas la firma en el frontend para pruebas) -->
+    <script src="https://sis-t.redsys.es:25443/sis/NC/sandbox/apiNC.js"></script>    <!-- 1. Cargar librería de Redsys (Entorno Pruebas) -->
+    <script src="../js/tarjeta.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contacto - Club Taekwon-Do Roquetas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <header class="main-header">
+        <div class="top-bar">
+            <div class="container top-bar-content">
+                <a href="index.html" class="logo-area">
+                    <img src="imagenes/logo.svg" alt="Logo" class="logo-img" />
+                    <h1 class="site-title">Club Taekwon-Do Roquetas</h1>
+                </a>
+                <div class="top-actions">
+                    <a href="https://wa.me/34600000000" target="_blank" class="icon-btn btn-whatsapp" title="WhatsApp"><i class='bx bxl-whatsapp'></i></a>
+                    <a href="https://instagram.com/tuclub" target="_blank" class="icon-btn btn-instagram" title="Instagram"><i class='bx bxl-instagram'></i></a>
+                    <a href="mailto:correo@correo.com" class="icon-btn btn-gmail" title="Enviar correo"><i class='bx bxl-gmail'></i></a>
+                    <a href="login.html" class="icon-btn btn-login" title="Iniciar sesión"><i class='bx bxs-user'></i></a>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <div class="container nav-container">
+                <div class="mobile-header"><span class="menu-label">Menú</span><button id="mobile-menu-btn" class="menu-toggle">☰</button></div>
+                <ul id="main-menu-list" class="menu-list">
+                    <li><a href="index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="about.html" class="nav-link">Conócenos</a></li>
+                    <li><a href="location.html" class="nav-link">Dónde nos encontramos</a></li>
+                    <li><a href="plans.html" class="nav-link">Planes</a></li>
+                    <li><a href="teachers.html" class="nav-link">Profesores</a></li>
+                    <li><a href="catalog.html" class="nav-link">Catálogo de materiales</a></li>
+                    <li><a href="contact.html" class="nav-link active">Contáctanos</a></li>
+                    <li><a href="faq.html" class="nav-link">Preguntas frecuentes</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+<main>
+    <div class="section-header-blue">
+        <h2>Contáctanos</h2>
+        <p>Escoja el método de contacto que más se adecúe a sus necesidades</p>
+    </div>
+
+    <div class="container">
+        <div class="contact-layout">
+            <div class="contact-form">
+                <form id="contactForm" action="https://formsubmit.co/jhm771@inlumine.ual.es" method="POST">
+                    
+                    <input type="hidden" name="_subject" value="Nuevo mensaje Web Taekwondo">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_template" value="table">
+
+                    <div class="form-group" style="max-width: 100%;">
+                        <label class="form-label" style="text-align: left;">Introduzca su correo electrónico</label>
+    
+                        <input type="email" name="email" id="emailInput" class="form-input" style="text-align: left;" required />
+    
+                        <small id="emailFeedback" style="color: red; display: none; margin-top: 5px; font-weight: bold;"></small>
+    
+                        <small id="emailLoading" style="color: blue; display: none; margin-top: 5px;">Comprobando existencia...</small>
+                    </div>
+                    
+                    <div class="form-group" style="max-width: 100%;">
+                        <label class="form-label" style="text-align: left;">Introduzca su nombre</label>
+                        <input type="text" name="nombre" class="form-input" style="text-align: left;" required />
+                    </div>
+                    
+                    <div class="form-group" style="max-width: 100%;">
+                        <label class="form-label" style="text-align: left;">Cuestión</label>
+                        <textarea name="mensaje" rows="8" class="form-input form-textarea" required></textarea>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button type="submit" class="btn btn-primary" id="btnEnviar">Enviar Mensaje</button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="contact-info">
+                <p style="font-size: 1.2rem; margin-bottom: 2rem;">O contáctenos a través de nuestras redes sociales</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><span style="font-size: 2rem;"><i class='bx bxl-instagram'></i></span> <span>Instagram: @ejemplo</span></a>
+                    <a href="#" class="social-link"><span style="font-size: 2rem; color: green;"><i class='bx bxl-whatsapp'></i></span> <span>WhatsApp: +34 999 999 999</span></a>
+                    <a href="#" class="social-link"><span style="font-size: 2rem; color: blue;"><i class='bx bxs-phone'></i></span> <span>Teléfono: +34 111111111</span></a>
+                    <a href="#" class="social-link"><span style="font-size: 2rem; color: red;"><i class='bx bxl-gmail'></i></span> <span>Gmail: ejemplo@gmail.com</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  <div id="successModal" class="modal-overlay">
+        <div class="modal-content">
+            <div style="font-size: 4rem; color: #28a745; margin-bottom: 1rem;">
+                <i class='bx bxs-check-circle'></i>
+            </div>
+            <h3 style="color: #0072BE; margin-bottom: 1rem;">¡Mensaje Enviado!</h3>
+            <p style="margin-bottom: 2rem; font-size: 1.1rem;">Gracias por contactarnos. Te responderemos a la mayor brevedad posible.</p>
+            
+            <button class="btn btn-primary" id="btnCerrarModal">Entendido</button>
+        </div>
+    </div>
+
+</main>
+
+    <footer class="main-footer">
+        <div class="footer-logo-container">
+            <div class="footer-logo">
+                <img src="imagenes/logo.svg" alt="Logo Footer">
+            </div>
+        </div>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>Clubs</h3>
+                <a href="location.html">Roquetas de mar</a>
+                <a href="location.html">Vícar</a>
+                <a href="location.html">Almerimar</a>
+            </div>
+            <div class="footer-col">
+                <h3>Enlaces de interés</h3>
+                <a href="faq.html">FAQ</a>
+                <a href="terminos.html">Términos y condiciones</a>
+                <a href="about.html">Conócenos</a>
+            </div>
+            <div class="footer-col">
+                <h3>Contáctanos</h3>
+                <a href="contact.html" target="_blank">Instagram</a>
+                <a href="contact.html">correo@correo.com</a>
+                <a href="contact.html">666 66 66 66</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>"La cortesía es lo único que nos diferencia de los animales." — <strong>Maestro Choi Hong-Hi</strong></p>
+        </div>
+    </footer>
+	 <script src="js/contact.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Taekwon-Do Roquetas - Añadir Perfil</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- TUS ESTILOS -->
+    <link rel="stylesheet" href="../css/cabecera.css">
+    <link rel="stylesheet" href="../css/ranking.css">
+
+
+</head>
+<body>
+
+    <input type="checkbox" id="menu-toggle">
+
+    <div class="app-container">
+        
+        <!-- HEADER -->
+        <header class="site-header">
+            <div class="mobile-menu-btn">
+                <label for="menu-toggle"><i class="fas fa-bars"></i></label>
+            </div>
+            <div class="brand-container">
+                <img src="../imagenes/logotipoClub.png" alt="logo" class="logotipo">
+                <h1 class="brand-name">Club Taekwon-Do <br> Roquetas</h1>
+            </div>
+            <div class="title-container">
+                <h1 class="page-title">Ranking</h1>
+            </div>
+            <div class="header-actions"></div>
+        </header>
+
+        <!-- LAYOUT -->
+        <div class="main-layout"> 
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <div class="user-profile">
+                        <img src="../imagenes/login.svg" alt="login">
+                        <span class="correo-usuario">usuario@ejemplo.com</span>
+                    </div>
+
+                    <ul class="nav-list">
+                        <li>
+                            <a href="turno.html" class="nav-link">
+                            <img src="../imagenes/Home.svg" alt="inicio"><span>Turnos</span></a>
+                        </li>
+
+                        <li>
+                            <a href="evento.html" class="nav-link">
+                            <img src="../imagenes/Calendar.svg" alt="calendario"><span>Eventos</span></a>
+                        </li>
+                        <li>
+                            <a href="ranking.html" class="nav-link active">
+                            <img src="../imagenes/stars.svg" alt="Ranking"><span>Ranking</span></a>
+                        </li>
+                        <li>
+                            <a href="temario.html" class="nav-link">
+                            <img src="../imagenes/Book open.svg" alt="Temario"><span>Temario y contenidos</span></a>
+                        </li>
+                        <li>
+                            <a href="suscripcion.html" class="nav-link">
+                                <!-- Contenedor para posicionar el badge sobre el icono -->
+                                <img src="../imagenes/comprar.svg" alt="Suscripciones">
+                                <span id="notif-badge" class="notification-badge" style="display: none;">0</span>
+                                <span>Suscripciones</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="perfiles.html" class="nav-link">
+                            <img src="../imagenes/Users.svg" alt="perfiles"><span>Perfil/Perfiles</span></a>
+                        </li>
+                        <li>
+                            <a href="añadirPerfil.html" class="nav-link">
+                            <img src="../imagenes/User plus.svg" alt="perfil"><span>Añadir perfil</span></a>
+                        </li>
+                        <li>
+                            <a href="config.html" class="nav-link">
+                            <img src="../imagenes/config.svg" alt="Configuración"><span>Configuración</span></a>
+                        </li>
+                        <li>
+                            <a href="cerrarSesion.html" class="nav-link">
+                            <img src="../imagenes/exit.svg" alt="salir"><span>Cerrar sesión</span></a>
+                        </li>
+                    </ul>
+                </nav> 
+                <div class="sidebar-footer legal">
+                    <a href="#">Privacidad</a><br><a href="#">Condiciones</a><br><a href="#">Accesibilidad</a>
+                </div>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <!-- Agregamos la clase "main-with-padding" para dar espacio -->
+            <main class="main-content main-with-padding">
+    
+    <!-- 1. BARRA DE BÚSQUEDA + BOTÓN FILTRAR -->
+    <div class="barra-busqueda-container">
+        <div class="barra-busqueda">
+            <input type="text" id="inputBusqueda" placeholder="Buscar por nombre...">
+        </div>
+        <button class="btn-filtrar" id="btnAbrirFiltros">
+            <!-- Icono de filtro (SVG simple) -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+        </button>
+    </div>
+
+    <!-- 2. CONTENEDOR DE TAGS (Se llena dinámicamente) -->
+    <div id="contenedorTags" class="contenedor-tags"></div>
+
+    <!-- 3. MODAL DE FILTROS (Oculto por defecto) -->
+    <div id="modalFiltros" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>Filtrar Ranking</h3>
+            
+            <div class="grupo-input">
+                <label>Género</label>
+                <select id="selectGenero">
+                    <option value="">Todos</option>
+                    <option value="M">Masculino</option>
+                    <option value="F">Femenino</option>
+                </select>
+            </div>
+
+            <div class="grupo-input">
+                <label>Edad</label>
+                <div class="rango-edad">
+                    <input type="number" id="inputEdadMin" placeholder="Min" min="5" max="20">
+                    <span>-</span>
+                    <input type="number" id="inputEdadMax" placeholder="Max" min="5" max="20">
+                </div>
+            </div>
+
+            <div class="modal-acciones">
+                <button id="btnCancelar" class="btn-secundario">Cancelar</button>
+                <button id="btnAplicar" class="btn-primario">Aplicar Filtros</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. CONTENEDOR RANKING -->
+    <div class="contenedor-ranking" id="contenedorRanking">
+        <!-- Los alumnos se insertarán aquí mediante JS -->
+    </div>
+
+    <button class="cta-button" id="descargar">
+        <img src="../imagenes/Descargar.svg" alt="download" class="descargar">
+        Descargar
+    </button>
+</main>
+        </div>
+    </div>
+    
+    <script src="../js/barraLateral.js"></script>
+    <script src="../js/leerCuenta.js"></script>
+    <!-- Librería Core para generar PDFs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Plugin para crear tablas automáticamente -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="../js/ranking.js"></script>
+</body>
+</html>

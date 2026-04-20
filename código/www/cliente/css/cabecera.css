@@ -1,0 +1,332 @@
+/* =========================================
+   RESET Y ESTILOS BASE
+   ========================================= */
+:root {
+    --sidebar-color: #023E7D; 
+    --header-color: #1976d2;
+    --accent-color: #ffeb3b;
+    --header-height: 4rem; /* Equivalente a h-16 (64px) */
+    --text-white: #ffffff;
+    --font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    min-height: 100vh;
+    background-color: #fff; /* Fondo gris muy suave por defecto */
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Ocultar checkbox del menú */
+#menu-toggle {
+    display: none;
+}
+
+/* Contenedor Flex Principal */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* =========================================
+   HEADER (Barra Superior)
+   ========================================= */
+.site-header {
+    background-color: var(--header-color);
+    color: var(--text-white);
+    height: var(--header-height);
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 40;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    display: flex;
+    align-items: center;
+    padding: 0 1rem; /* px-4 */
+}
+
+/* Botón Hamburguesa (Móvil) */
+.mobile-menu-btn {
+    display: none; /* Oculto en escritorio */
+    margin-right: 1rem;
+    flex-shrink: 0;
+}
+.mobile-menu-btn label {
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Logo y Nombre */
+.brand-container {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem; /* space-x-3 */
+    flex-shrink: 0;
+    padding-left: 10px;
+}
+.logotipo {
+    width: 4rem;
+    height: auto;
+}
+.brand-name {
+    font-size: 1.125rem; /* text-lg */
+    font-weight: 600; /* font-semibold */
+    white-space: normal;
+    line-height: 1.2;
+    text-align: center;
+}
+
+/* Título Central */
+.title-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+.page-title {
+    font-size: 2rem; /* Tu clase personalizada .titulo */
+    font-weight: bold;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Acciones derecha */
+.header-actions {
+    flex-shrink: 0;
+}
+
+/* =========================================
+   LAYOUT PRINCIPAL (Sidebar + Contenido)
+   ========================================= */
+.main-layout {
+    display: flex;
+    flex: 1;
+    padding-top: var(--header-height); /* Espacio para el header fijo */
+}
+
+/* =========================================
+   SIDEBAR (Menú Lateral)
+   ========================================= */
+.sidebar {
+    background-color: var(--sidebar-color);
+    color: var(--text-white);
+    width: 280px;
+    
+    /* --- CAMBIOS PARA FIJARLA --- */
+    position: fixed; /* Se queda fija en la pantalla */
+    top: var(--header-height); /* Empieza justo debajo del header */
+    left: 0;
+    bottom: 0;
+    height: calc(100vh - var(--header-height)); /* Ocupa toda la altura restante */
+    overflow-y: auto; /* Si el menú es muy largo, permite scroll DENTRO de la barra */
+    /* ---------------------------- */
+
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease-in-out, width 0.3s ease-in-out;
+}
+/* CURVA AMARILLA (SVG) */
+.sidebar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 50px; 
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-12 0 50 800' preserveAspectRatio='none'><path d='M50 0V800H0C0 800 25 400 38 0H50Z' fill='%23ffeb3b'/></svg>");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: right center;
+    z-index: 1;
+}
+
+/* NAVEGACIÓN DENTRO DEL SIDEBAR */
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    position: relative;
+    z-index: 10;
+    padding-right: 15px; /* Evitar solapamiento con la curva */
+}
+
+/* Perfil de Usuario */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 150ms;
+}
+.user-profile:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+.correo-usuario {
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+/* Lista de Menú */
+.nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem; /* space-y-1 */
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem; /* space-x-4 */
+    padding: 0.5rem;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 150ms;
+    font-size: 1.1rem;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-link img {
+    width: 28px; /* Tamaño estándar iconos */
+    height: 28px;
+}
+
+/* Footer Legal */
+.sidebar-footer {
+    padding: 1rem;
+    position: relative;
+    z-index: 10;
+    padding-right: 15px;
+}
+
+.legal a {
+    font-size: 0.8rem;
+    color: var(--text-white);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.legal a:hover {
+    color: var(--accent-color);
+}
+
+
+/* =========================================
+   MAIN CONTENT
+   ========================================= */
+.main-content {
+    flex: 1;
+    /* Para asegurarnos que ocupe el resto del ancho */
+    margin-left: 280px; 
+    width: calc(100% - 280px);
+}
+
+.main-with-padding {
+    padding: 1rem;
+}
+/* =========================================
+   RESPONSIVE (Móvil y Tablets)
+   ========================================= */
+@media (max-width: 768px) {
+    /* Mostrar botón hamburguesa */
+    .mobile-menu-btn {
+        display: block;
+    }
+
+    .site-header {
+        padding: 0 1rem; /* px-4 en móvil */
+    }
+
+    /* Ocultar texto del logo si falta espacio (opcional, igual que md:hidden a veces) */
+    /* .brand-name { display: none; } */
+
+
+
+    /* Lógica para abrir el menú cuando el checkbox está marcado */
+    #menu-toggle:checked ~ .app-container .main-layout .sidebar {
+        transform: translateX(0);
+    }
+
+    /* Overlay opcional para oscurecer el fondo cuando se abre el menú (opcional) */
+    #menu-toggle:checked ~ .app-container::before {
+        content: '';
+        position: fixed;
+        /* Cambiamos top: 0 por la altura de la cabecera */
+        top: var(--header-height); 
+        left: 0; 
+        right: 0; 
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 45;
+    }
+    .title-container {
+        display: none;
+    }
+    .main-content {
+        margin-left: 0 !important; /* Importante para sobrescribir la regla de arriba */
+        width: 100%; /* Ahora ocupa el 100% real */
+    }
+
+    /* Ajuste extra: Aseguramos que la barra lateral tape el contenido al abrirse */
+    .sidebar {
+        /* Cambiamos top: 0 por la variable de altura de la cabecera */
+        top: var(--header-height); 
+        
+        left: 0;
+        
+        /* Recalculamos la altura: 100% de la pantalla MENOS la cabecera */
+        height: calc(100vh - var(--header-height)); 
+        
+        z-index: 50; 
+        width: 280px;
+        transform: translateX(-100%); 
+    }
+}
+.active {    
+    color:#ffeb3b;
+    background-color: rgba(255, 255, 255, 0.1); 
+}
+
+
+/* Actualización del badge */
+.notification-badge {
+    /* Posicionamiento flotante */
+    position: absolute;
+
+    /* Estilos visuales */
+    background-color: red;
+    color: white;
+    font-size: 0.65rem; /* Un pelín más pequeño para que no tape todo el icono */
+    font-weight: bold;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--sidebar-color); /* Truco: borde del color del fondo para separar visualmente del icono */
+    
+    /* Centrado del número */
+    align-items: center;
+    justify-content: center;
+    border: none;
+    font-size: 1rem;
+    padding-bottom: 1px;
+    padding-left: 1px;
+    margin-bottom: 25px;
+    margin-left: 12px;
+
+}

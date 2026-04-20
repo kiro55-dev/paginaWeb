@@ -1,0 +1,207 @@
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centrado Horizontal */
+    min-height: 100%;/* Asegura que ocupe el alto */
+    flex: 1;/* Obliga al main a ocupar todo el espacio restante a la derecha */
+    width: 100%;/* Asegura que tome el ancho completo */
+    margin-top: 1rem;
+}
+
+/* El bloque de la cuenta centra sus propios elementos */
+.cuenta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px; /* Espacio entre imagen y correo */
+    text-align: center;
+    text-decoration: none;
+    color: black;
+
+
+}
+
+.cuenta:visited {
+    color: black;
+}
+
+.correo-grande {
+    font-size: 1.8rem;
+    text-decoration: none;
+
+}
+
+.separador {
+    display: flex;
+    height: 4rem; /* Cámbialo a lo que quieras: 10px, 50px... */
+    background-color: #0072BE; /* Negro, o usa tu variable var(--yellow) */
+    width: 100%;
+    margin: 40px 0;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+    color: white;
+}
+
+.principal {
+    display: flex;
+    flex-direction: row; /* predeterminado en fila */
+    flex-wrap: wrap;/* permite que las tarjetas “bajen” cuando no quepan */
+    gap: calc(1rem + 5%); 
+    margin: 0 auto;
+    /* Para que el conjunto de tarjetas se centre dentro del main */
+    justify-content: center; 
+    width: 100%;
+}
+
+.alumno {
+    display: flex; /* Activar Flexbox */
+    flex-direction: column; /* Apilar la imagen y el texto */
+    align-items: center; /* Centrar horizontalmente el contenido (Imagen y texto) */
+    /* ----------------------------- */
+
+    justify-content: center;
+    /* La línea 'align-items: center;' duplicada se eliminó */
+    font-size: 2rem;
+
+}
+
+.alumno a img {
+    /* Si la imagen o el ancla tienen márgenes automáticos, pueden interferir. */
+    /* Asegúrate de que no haya un ancho fijo si quieres que se centre */
+    border-radius: 50%;
+    display: block; /* Asegura que la imagen se comporte como un bloque para el centrado */
+    max-width: 170px;
+    max-height: 170px
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: #FBCC00;
+    color: var(--dark-text);
+    padding: 4px 30px;
+    border-radius: 30px;
+    font-family: 'Istok Web', sans-serif;
+    font-size: 1.5rem;
+    text-decoration: none;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin-top: 1rem;
+}
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* POPUP */
+/* Estilos Generales del Modal (ya lo tienes, solo verifica que 'display: none;' esté ahí) */
+.modal {
+    display: none; /* Asegura que esté oculto por defecto */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-contenido {
+    background-color: white;
+    padding: 30px; /* Más padding para el diseño */
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    width: 90%; /* Un poco más ancho para móviles */
+    max-width: 600px; /* Ancho máximo para pantallas grandes */
+    position: relative;
+    text-align: center; /* Centrar todo el texto por defecto */
+    border: 3px solid red; /* Borde rojo alrededor */
+    box-sizing: border-box; /* Asegura que el padding y borde se incluyan en el width */
+}
+
+/* Ocultar la 'x' de cerrar si no la necesitas */
+.cerrar-btn {
+    display: none; /* Ocultamos el botón de cerrar 'x' si no queremos que lo cierren fácilmente */
+}
+
+/* Ícono de Advertencia */
+.icono-advertencia {
+    color: red; /* Color rojo del ícono */
+    font-size: 4rem; /* Tamaño grande del ícono */
+    margin-bottom: 20px;
+}
+.icono-advertencia .fas {
+    /* Asegura que el ícono esté centrado si el div padre no lo centra directamente */
+    display: block;
+    margin: 0 auto;
+}
+
+/* Título */
+.modal-contenido h2 {
+    font-size: 1.8rem; /* Tamaño del título */
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Párrafos de texto */
+.modal-contenido p {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    text-align: left; /* Alinea los párrafos a la izquierda para mejor lectura */
+}
+
+/* Contenedor de los botones */
+.modal-acciones {
+    display: flex;
+    justify-content: center; /* Centra los botones */
+    gap: 20px; /* Espacio entre los botones */
+    margin-top: 30px;
+}
+
+/* Estilo del botón Cancelar (amarillo) */
+.boton-cancelar {
+    background-color: #FBCC00; /* Amarillo */
+    color: black;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.boton-cancelar:hover {
+    background-color: #e0b000; /* Un tono más oscuro al pasar el ratón */
+}
+
+/* Estilo del botón Eliminar (naranja/rojo) */
+.boton-eliminar {
+    background-color: #FF5733; /* Naranja rojizo */
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.boton-eliminar:hover {
+    background-color: #c70039; /* Un tono más oscuro al pasar el ratón */
+}
+
+#abrirModalEliminar {
+    color: red;
+    text-decoration: underline;
+    margin-top: 1rem;
+}
+
+
+.Nombre_alumno {
+    font-weight: normal;
+}

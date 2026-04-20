@@ -1,0 +1,252 @@
+/* Aseguramos que el main controle el desbordamiento */
+main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    flex: 1;
+    width: 100%; /* Asegura que tome el ancho disponible */
+    overflow-x: hidden; /* Evita que salga scroll horizontal en el main */
+}
+
+.separador {
+    display: flex;
+    /* Quitamos height fijo y ponemos min-height para que crezca si es necesario */
+    min-height: 5rem; 
+    height: auto; 
+    
+    background-color: #023E7D;
+    width: 100%;
+    
+    align-items: center;
+    justify-content: center;
+    
+    /* Fuente un poco más pequeña por defecto para evitar problemas */
+    font-size: 1.5rem; 
+    font-weight: bold;
+    color: white;
+    
+    /* IMPORTANTE: Padding y Box Sizing para que no se salga */
+    padding: 10px;
+    box-sizing: border-box; 
+    
+    /* Permite que el contenido baje de línea si es muy pequeño el móvil */
+    flex-wrap: wrap; 
+}
+
+.margen {
+    display: flex;
+    margin: 0 10px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap; /* Permite que los elementos se acomoden */
+    gap: 10px; /* Espacio entre flechas y textos */
+    text-align: center;
+    width: 100%;
+}
+
+.numero-paso {
+    /* Forma y color */
+    background-color: #91BAE6; /* Azul claro similar a la imagen */
+    border: 3px solid #0072BE; /* Borde azul oscuro */
+    color: white; /* Color del texto (el número) */
+    
+    /* Dimensiones (ajusta a tu gusto) */
+    width: 4rem; /* Por ejemplo, 3rem de ancho */
+    height: 4rem; /* Debe ser igual al ancho para ser un círculo */
+    aspect-ratio: 1 / 1;
+    border-radius: 50%; /* Esto crea la forma circular */
+    
+    /* Centrado y Fuente */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem; /* Ajusta el tamaño del número */
+    font-weight: bold;
+    font-family: "Jua", sans-serif;
+
+}
+
+/*
+ * Archivo: styles.css (o el que uses para tu CSS personalizado)
+ */
+
+.paso-flecha {
+    width: 100px;           /* largo total de la flecha */
+  height: 4px;            /* grosor de la línea */
+  background: white;
+  position: relative;
+    border-radius: 3px;
+
+}
+
+.paso-flecha::after {
+  content: "";
+  position: absolute;
+  right: 0px;           /* separación para que no corte el trazo */
+  top: -9.5px;              /* centra la cabeza respecto a la línea */
+  width: 20px;
+  height: 20px;
+  border-right: 4px solid white;
+  border-bottom: 4px solid white;
+  transform: rotate(-45deg);
+  border-radius: 3px;
+
+}
+
+.paso {
+    display: flex;
+    text-align: center;
+    align-items: center;
+    margin: 0 auto;
+    margin-top: 20px;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #023E7D;
+}
+
+/* Estilos para el contenedor principal */
+#step-payment {
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff; /* Fondo blanco si lo necesitas */
+}
+
+/* Media Query para hacer el formulario más responsivo en pantallas pequeñas */
+@media (max-width: 600px) {
+    .form-row {
+        flex-direction: column; /* Apila los campos verticalmente */
+        gap: 0;
+    }
+    .form-group {
+        margin-bottom: 15px;
+    }
+}
+
+.cta-button {
+    display: flex;
+    margin: 0 auto;
+    background-color: #FBCC00;
+    color: var(--dark-text);
+    padding: 5px 20px;
+    border-radius: 30px;
+    font-family: 'Istok Web', sans-serif;
+    font-size: 1rem;
+    text-decoration: none;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: none;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 1330px) {
+
+    .paso-flecha {
+        /* Aseguramos que la flecha no sea gigante */
+        width: 10%;
+    }
+
+
+}
+
+.formulario {
+    width: 80%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.titular {
+    width: 100%;
+    height: 35px;
+    border-radius: 3px;
+    border: 1px solid #DDDDDD;
+}
+.terminos {
+    text-align: center;
+    margin: 0 auto;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-bottom: 30px;
+}
+.checkbox {
+    height: 15px;
+    width: 15px;
+    vertical-align: -2px;
+}
+.botones {
+    display: flex;
+    text-decoration: none;
+}
+.botones2 {
+    margin-top: auto;
+    display: flex;
+    text-decoration: none;
+    gap: 60%;
+    margin-left: 1px;
+}
+
+/* Contenedor general para centrar en pantalla (opcional) */
+.resumen {
+    width: 90%;
+    max-width: 400px;
+    margin: 50px auto;
+    margin-bottom: 0;
+    font-family: sans-serif; /* Para que se parezca más a la imagen */
+}
+
+/* La caja principal (El borde azul oscuro) */
+.resumen-box {
+    border: 2px solid #003267;
+    border-radius: 10px; /* Bordes redondeados */
+    background-color: white;
+    overflow: hidden; /* Asegura que nada se salga de los bordes redondeados */
+    /* Sombra suave para que parezca una tarjeta (como en la imagen 1) */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15); 
+    
+    /* IMPORTANTE: Quitamos el padding de aquí */
+    padding: 0; 
+}
+
+/* Estilo para la zona de la lista */
+.contenido-lista {
+    padding: 20px; /* El padding va AQUÍ adentro */
+}
+
+
+
+/* Estilo para la zona del Total (Footer) */
+.footer-total {
+    border-top: 2px solid #66A8FF; /* La línea divisoria */
+    padding: 15px 20px; /* Padding interno igual al de arriba */
+    display: flex;
+    justify-content: space-between; /* Alinea "Total" a izq y "Precio" a der */
+    align-items: center;
+    background-color: #fff; /* Opcional: podrías poner un gris muy claro si quisieras */
+}
+
+.texto-total {
+    font-size: 1.2em;
+    color: #000;
+}
+
+.precio-total {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #000;
+}
+
+.candado {
+    display: flex;
+    margin: 20px auto;
+    align-items: center;
+}
+
+.seguro {
+    display: flex;
+    margin: 0 auto;
+    width: 300px;
+    text-align: center;
+}

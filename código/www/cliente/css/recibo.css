@@ -1,0 +1,91 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+.recibo-container {
+    background-color: white;
+    width: 800px;
+    padding: 40px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    border-radius: 5px;
+}
+.header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid #333;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+.empresa-info h1 { margin: 0; color: #d32f2f; }
+.empresa-info p { margin: 2px 0; color: #555; font-size: 0.9em; }
+
+.recibo-info {
+    text-align: right;
+}
+.recibo-info h2 { margin: 0; color: #333; }
+.badge-pagado {
+    background-color: #4CAF50;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+.cliente-section {
+    margin-bottom: 30px;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-left: 4px solid #d32f2f;
+}
+.cliente-section h3 { margin-top: 0; font-size: 1.1em; color: #333; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+th {
+    background-color: #333;
+    color: white;
+    padding: 10px;
+    text-align: left;
+}
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+.text-right { text-align: right; }
+
+.totales {
+    display: flex;
+    justify-content: flex-end;
+}
+.totales table {
+    width: 300px;
+}
+.totales th { background-color: transparent; color: #333; text-align: right; }
+.totales .gran-total { font-size: 1.2em; font-weight: bold; color: #d32f2f; }
+
+.footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 0.8em;
+    color: #777;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+
+#area-recibo {
+    position: fixed;      /* Lo fijamos */
+    left: -10000px;       /* Lo mandamos muy a la izquierda, fuera de la pantalla */
+    top: 0;
+    width: 800px;         /* Ancho fijo para que el PDF salga bien formateado */
+    background: white;    /* Fondo blanco para la "foto" */
+    z-index: -1;          /* Por si acaso, detrás de todo */
+}
+

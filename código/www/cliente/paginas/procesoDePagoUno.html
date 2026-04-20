@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Taekwon-Do Roquetas - Añadir Perfil</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- TUS ESTILOS -->
+    <link rel="stylesheet" href="../css/cabecera.css">
+    <link rel="stylesheet" href="../css/procesoDePagoUno.css">
+
+</head>
+<body>
+
+    <input type="checkbox" id="menu-toggle">
+
+    <div class="app-container">
+        
+        <!-- HEADER -->
+        <header class="site-header">
+            <div class="mobile-menu-btn">
+                <label for="menu-toggle"><i class="fas fa-bars"></i></label>
+            </div>
+            <div class="brand-container">
+                <img src="../imagenes/logotipoClub.png" alt="logo" class="logotipo">
+                <h1 class="brand-name">Club Taekwon-Do <br> Roquetas</h1>
+            </div>
+            <div class="title-container">
+                <h1 class="page-title">Proceso de pago</h1>
+            </div>
+            <div class="header-actions"></div>
+        </header>
+
+        <!-- LAYOUT -->
+        <div class="main-layout"> 
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <div class="user-profile">
+                        <img src="../imagenes/login.svg" alt="login">
+                        <span class="correo-usuario">usuario@ejemplo.com</span>
+                    </div>
+
+                    <ul class="nav-list">
+                        <li>
+                            <a href="turno.html" class="nav-link">
+                            <img src="../imagenes/Home.svg" alt="inicio"><span>Turnos</span></a>
+                        </li>
+
+                        <li>
+                            <a href="evento.html" class="nav-link">
+                            <img src="../imagenes/Calendar.svg" alt="calendario"><span>Eventos</span></a>
+                        </li>
+                        <li>
+                            <a href="ranking.html" class="nav-link">
+                            <img src="../imagenes/stars.svg" alt="Ranking"><span>Ranking</span></a>
+                        </li>
+                        <li>
+                            <a href="temario.html" class="nav-link">
+                            <img src="../imagenes/Book open.svg" alt="Temario"><span>Temario y contenidos</span></a>
+                        </li>
+                        <li>
+                            <a href="suscripcion.html" class="nav-link active">
+                                <!-- Contenedor para posicionar el badge sobre el icono -->
+                                <img src="../imagenes/comprar.svg" alt="Suscripciones">
+                                <span id="notif-badge" class="notification-badge" style="display: none;">0</span>
+                                <span>Suscripciones</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="perfiles.html" class="nav-link">
+                            <img src="../imagenes/Users.svg" alt="perfiles"><span>Perfil/Perfiles</span></a>
+                        </li>
+                        <li>
+                            <a href="añadirPerfil.html" class="nav-link">
+                            <img src="../imagenes/User plus.svg" alt="perfil"><span>Añadir perfil</span></a>
+                        </li>
+                        <li>
+                            <a href="config.html" class="nav-link">
+                            <img src="../imagenes/config.svg" alt="Configuración"><span>Configuración</span></a>
+                        </li>
+                        <li>
+                            <a href="cerrarSesion.html" class="nav-link">
+                            <img src="../imagenes/exit.svg" alt="salir"><span>Cerrar sesión</span></a>
+                        </li>
+                    </ul>
+                </nav> 
+                <div class="sidebar-footer legal">
+                    <a href="#">Privacidad</a><br><a href="#">Condiciones</a><br><a href="#">Accesibilidad</a>
+                </div>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <!-- Agregamos la clase "main-with-padding" para dar espacio -->
+            <main class = "main-content">
+                <div class="separador">
+                    <div class="margen">
+                        <span class="numero-paso">1</span>
+                        <span>&nbsp;Facturación</span>
+                        <span class="paso-flecha">
+                        </span>
+                        <span class="numero-paso">2</span>
+                        <span>&nbsp;Pago</span>
+                        <span class="paso-flecha">
+                        </span>
+                        <span class="numero-paso">3</span>
+                        <span>&nbsp;Resumen</span>
+                    </div>
+                </div>
+                <div class="paso">
+                    <span class="numero-paso">1</span>
+                    <span>&nbsp;Detalles de Facturación</span>
+                </div>
+                <form id="formularioFacturacion" action="../api/datosFacturacion.php" method="POST">
+                    <div class="formulario">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nombre">Nombre:</label>
+                                <input type="text" id="nombre" name="nombre" placeholder="Nombre *" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="apellidos">Apellidos:</label>
+                                <input type="text" id="apellidos" name="apellidos" placeholder="Apellidos *" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group large-group">
+                                <label for="direccion">Dirección de la calle:</label>
+                                <input type="text" id="direccion" name="direccion" placeholder="Dirección de calle *" required>
+                            </div>
+                            <div class="form-group large-group">
+                                <label for="info-adicional">Información adicional (opcional):</label>
+                                <input type="text" id="info-adicional" name="info-adicional" placeholder="Apartamento, habitación, etc..." name="info_adicional">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="pais">País/Región:</label>
+                                <select id="pais" name="pais" required>
+                                    <option value="" disabled selected>País/Región *</option>
+                                    <option value="1">España</option>
+                                    <option value="2">México</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="localidad">Localidad:</label>
+                                <input type="text" id="localidad" name="localidad" placeholder="Localidad *" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="codigo-postal">Código postal:</label>
+                                <input type="text" id="codigo-postal" name="codigo_postal" placeholder="Código postal/ZIP *" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group large-group">
+                                <label for="email">Dirección de correo electrónico</label>
+                                <input type="email" id="email" name="email" placeholder="Dirección de correo electrónico *" required>
+                            </div>
+                            <div class="form-group large-group">
+                                <label for="telefono">Teléfono:</label>
+                                <input type="tel" id="telefono" name="telefono" placeholder="Teléfono *" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row formulario-accion">
+                            <div class="opcion-guardar">
+                                <label>
+                                    <input type="checkbox" id="guardarParaProximaVez">
+                                    Guardar datos para la próxima
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" id="botonContinuar" class="cta-button">
+                                Siguiente
+                        </button>
+                    </div>
+                </form>
+            </main>
+        </div>
+    </div>
+    
+    <script src ="../js/barraLateral.js"></script>
+    <script src = "../js/leerCuenta.js"></script>
+    <script src="../js/datosFacturacion.js"></script>
+
+</body>
+</html>

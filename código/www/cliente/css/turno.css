@@ -1,0 +1,118 @@
+/* --- LAYOUT PRINCIPAL (GRID DE TARJETAS) --- */
+.principal {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 2rem;
+    
+    /* IMPORTANTE: Quitamos 'margin: 0 auto' para respetar el margin-left de la sidebar */
+    justify-content: center; /* Esto centra las tarjetas dentro del espacio disponible */
+    width: 100%;
+    margin-top: 2rem; /* Espacio arriba respecto al header */
+}
+
+/* --- TARJETA --- */
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    border-radius: 1rem;
+    border: 2px solid #0072BE;
+    background-color: #fff;
+    height: fit-content;
+    align-items: center;
+    /* Un ancho mínimo para que no se aplasten */
+    min-width: 300px; 
+    /* Un ancho máximo opcional si no quieres que sean gigantes en pantallas grandes */
+    max-width: 350px;
+}
+
+.alumno {
+    background-color: #E5F2FF;
+    padding: 1rem 0; /* Ajustado padding */
+    width: 100%;     /* Asegurar que ocupe todo el ancho */
+    border-radius: 0.9rem 0.9rem 0 0;
+    border-bottom: 2px solid #0072BE;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.alumno img {
+    height: 80px; 
+    border-radius: 50%;
+}
+
+.Nombre_alumno {
+    color: #023E7D;
+    text-align: center;
+    margin-top: 1rem;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* --- CONTENIDO INTERNO --- */
+.contenedor {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+    padding-bottom: 2rem;
+    background-color: white;
+    border-radius: 0 0 1rem 1rem;
+}
+
+.turno {
+    margin-top: 0.5rem;
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.Recuadro {
+    background-color: #FBCC00;
+    padding: 0.2rem 1rem;
+    border-radius: 0.3rem;
+    color: black;
+    font-weight: bold;
+    text-align: center;
+}
+
+.texto_turno {
+    font-size: 0.9rem;
+    text-align: center;
+    margin-top: 0.3rem;
+    color: #4a4a4a;
+    line-height: 1.4;
+}
+
+.separador {
+    width: 90%;
+    border: 0;
+    border-top: 1px solid #0072BE;
+    margin-top: 0.8rem;
+    margin-bottom: 0.3rem;
+}
+
+.boton-plus-container {
+    position: absolute;
+    bottom: -1.2rem; /* Mitad del botón fuera */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.boton-plus-container:hover {
+    transform: translateX(-50%) scale(1.1);
+}
+
+.boton_foto {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: block;
+}

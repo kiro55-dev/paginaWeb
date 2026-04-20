@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Taekwon-Do Roquetas - Añadir Perfil</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- TUS ESTILOS -->
+    <link rel="stylesheet" href="../css/cabecera.css">
+    <link rel="stylesheet" href="../css/config.css">
+
+</head>
+<body>
+
+    <input type="checkbox" id="menu-toggle">
+
+    <div class="app-container">
+        
+        <!-- HEADER -->
+        <header class="site-header">
+            <div class="mobile-menu-btn">
+                <label for="menu-toggle"><i class="fas fa-bars"></i></label>
+            </div>
+            <div class="brand-container">
+                <img src="../imagenes/logotipoClub.png" alt="logo" class="logotipo">
+                <h1 class="brand-name">Club Taekwon-Do <br> Roquetas</h1>
+            </div>
+            <div class="title-container">
+                <h1 class="page-title">Configuración</h1>
+            </div>
+            <div class="header-actions"></div>
+        </header>
+
+        <!-- LAYOUT -->
+        <div class="main-layout"> 
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <div class="user-profile">
+                        <img src="../imagenes/login.svg" alt="login">
+                        <span class="correo-usuario">usuario@ejemplo.com</span>
+                    </div>
+
+                    <ul class="nav-list">
+                        <li>
+                            <a href="turno.html" class="nav-link">
+                            <img src="../imagenes/Home.svg" alt="inicio"><span>Turnos</span></a>
+                        </li>
+
+                        <li>
+                            <a href="evento.html" class="nav-link">
+                            <img src="../imagenes/Calendar.svg" alt="calendario"><span>Eventos</span></a>
+                        </li>
+                        <li>
+                            <a href="ranking.html" class="nav-link">
+                            <img src="../imagenes/stars.svg" alt="Ranking"><span>Ranking</span></a>
+                        </li>
+                        <li>
+                            <a href="temario.html" class="nav-link">
+                            <img src="../imagenes/Book open.svg" alt="Temario"><span>Temario y contenidos</span></a>
+                        </li>
+                        <li>
+                            <a href="suscripcion.html" class="nav-link">
+                                <!-- Contenedor para posicionar el badge sobre el icono -->
+                                <img src="../imagenes/comprar.svg" alt="Suscripciones">
+                                <span id="notif-badge" class="notification-badge" style="display: none;">0</span>
+                                <span>Suscripciones</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="perfiles.html" class="nav-link">
+                            <img src="../imagenes/Users.svg" alt="perfiles"><span>Perfil/Perfiles</span></a>
+                        </li>
+                        <li>
+                            <a href="añadirPerfil.html" class="nav-link">
+                            <img src="../imagenes/User plus.svg" alt="perfil"><span>Añadir perfil</span></a>
+                        </li>
+                        <li>
+                            <a href="config.html" class="nav-link active">
+                            <img src="../imagenes/config.svg" alt="Configuración"><span>Configuración</span></a>
+                        </li>
+                        <li>
+                            <a href="cerrarSesion.html" class="nav-link">
+                            <img src="../imagenes/exit.svg" alt="salir"><span>Cerrar sesión</span></a>
+                        </li>
+                    </ul>
+                </nav> 
+                <div class="sidebar-footer legal">
+                    <a href="#">Privacidad</a><br><a href="#">Condiciones</a><br><a href="#">Accesibilidad</a>
+                </div>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <!-- Agregamos la clase "main-with-padding" para dar espacio -->
+            <main class="main-content main-with-padding">
+                <a class="cuenta" href="../paginas/config.html">
+                    <img src="../imagenes/usuario.svg" alt="">
+                    <div class="correo-usuario correo-grande"></div>
+                </a>
+                <div class="tablas">
+                    <div class="tabla">
+                        <div class="titulo">Información básica</div>
+                        <div class="elemento">
+                            <div class="variable">
+                                Correo electrónico
+                            </div>
+                            <div class="valor correo-usuario">
+                            </div>
+                            <button class="editar" id="cambiar-correo" type="button">
+                                <img src="../imagenes/editar.svg" alt="">
+                            </button>
+                        </div>
+                        <div class="elemento">
+                            <div class="variable">
+                                Editar contraseña
+                            </div>
+                            <div class="valor">
+                                Cambiar
+                            </div>
+                            <button class="editar" id="cambiar-contraseña" type="button">
+                                <img src="../imagenes/editar.svg" alt="">
+                            </button>
+                        </div>
+                    </div>
+                    <div class="tabla">
+                        <div class="titulo">Otras configuraciones</div>
+                        <div class="elemento">
+                            <div class="variable">
+                                Sincronizar con Google Calendar
+                            </div>
+                            <div class="valor">
+                                <!-- js hará que se guarde el valor-->
+                            </div>
+                            <input type="checkbox" id="switch-calendar" class="switch-input">
+                            <label for="switch-calendar" class="switch"></label>
+                        </div>
+
+
+                        <div class="elemento">
+                            <div class="variable">
+                                Ajustes de privacidad
+                            </div>
+                            <div class="valor desplegable" id="privacidad">
+                                <select id="select-privacidad" class="estilo-select">
+                                    <option value="publico">Deseo aparecer en publicaciones</option>
+                                    <option value="privado">No deseo aparecer en publicaciones</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="elemento">
+                            <div class="variable">
+                                Ajustes de notificaciones
+                            </div>
+                            <div class="valor desplegable" id="notificaciones">
+                                <select id="select-notificaciones" class="estilo-select">
+                                    <option value="todas">Todas</option>
+                                    <option value="esenciales">Esenciales</option>
+                                    <option value="ninguna">Ninguna</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- BOTONES DE ABAJO -->
+                <div class="submit-container">
+                    <a class = "cta-button" href="cerrarSesion.html">Cerrar sesión</a>
+                </div>
+                <!-- POPUP, pendiente de implementación -->
+                <button id="abrirModalEliminar">Eliminar cuenta</button>
+                <div id="miModal" class="modal">
+                    <div class="modal-contenido">
+                        <div class="icono-advertencia">
+                            <img src="../imagenes/warning.svg">
+                        </div>
+
+                        <h2>¿Estás seguro de eliminar la cuenta?</h2>
+                        
+                        <p>Al eliminar tu cuenta, perderás acceso a todos tus datos, historial de pagos y configuración. Esta acción es permanente, y no se podrá deshacer.</p>
+                        
+                        <p>Ten en cuenta que, si aceptaste participar en fotos o eventos, tu imagen y nombre podrían haber sido incluido en publicaciones en redes sociales u otros medios del club. Ese contenido NO será eliminado, ya que forma parte del registro histórico del club.</p>
+                        
+                        <p>Aún así, ¿deseas continuar?</p>
+
+                        <div class="modal-acciones">
+                            <button id="cancelarBtn" class="boton-cancelar">Cancelar</button>
+                            <button id="eliminarBtn" class="boton-eliminar">Eliminar la cuenta</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FONDO OSCURO (Overlay) -->
+                <div id="modal-overlay" class="modal-overlay">
+
+                    <!-- POPUP 1: CAMBIAR CORREO -->
+                    <div id="popup-correo" class="popup-contenido" style="display: none;">
+                        <div class="titulo-popup">Cambiar Correo</div>
+                        <form id="form-correo" class="formulario">
+                            <p class="introducir">Introduce el nuevo correo:</p>
+                            <input type="email" id="email-nuevo" placeholder="ejemplo@correo.com" class="casilla" required>
+                            <p class="advertencia" id="adv-email-formato" style="display: none;">
+                                * Introduce un correo válido (ej: texto@dominio.com)
+                            </p>
+
+                            <p class="introducir">Repita el correo:</p>
+                            <input type="email" id="email-repetir" placeholder="Repite el correo" class="casilla" required>
+                            <p class="advertencia" id="adv-email-coincide" style="display: none;">
+                                * Los correos no coinciden
+                            </p>
+
+                            <p class="mensaje">
+                                Si actualiza su dirección de correo electrónico, 
+                                se enviará un correo electrónico de confirmación para verificarlo.
+                            </p>
+                            
+                            <div class="submit-container">
+                                <button type="submit" class="cta-button">Guardar</button>
+                                <button type="button" class="boton-cancelar-texto cerrar-modal">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- POPUP 2: CAMBIAR CONTRASEÑA -->
+                    <div id="popup-pass" class="popup-contenido" style="display: none;">
+                        <div class="titulo-popup">Cambiar Contraseña</div>
+                        <form id="form-pass" class="formulario">
+                            
+                            <p class="introducir">Contraseña Actual:</p>
+                            <input type="password" id="pass-actual" placeholder="******" class="casilla" required>
+                            
+                            <p class="introducir">Nueva Contraseña:</p>
+                            <input type="password" id="pass-nueva" placeholder="Mínimo 6 caracteres" class="casilla" required>
+                            
+                            <p class="introducir">Confirmar Nueva Contraseña:</p>
+                            <input type="password" id="pass-repetir" placeholder="Repite la nueva contraseña" class="casilla" required>
+                            
+                            <p class="advertencia" id="adv-pass-coincide" style="display: none;">
+                                * Las contraseñas nuevas no coinciden
+                            </p>
+                            <p class="advertencia" id="adv-pass-longitud" style="display: none;">
+                                * La contraseña debe tener al menos 6 caracteres
+                            </p>
+
+                            <div class="submit-container">
+                                <button type="submit" class="cta-button">Actualizar</button>
+                                <button type="button" class="boton-cancelar-texto cerrar-modal">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script src="../js/barraLateral.js"></script>
+    <script src="../js/leerCuenta.js"></script>
+    <script src="../js/popupEliminar.js"></script>
+    <script src="../js/configuracion.js"></script>
+    <script src="../js/configImportante.js"></script>
+</body>
+</html>
